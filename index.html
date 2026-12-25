@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christiana Barros · Gestão de Licitações</title>
 <link rel="icon" href="icone.png">
@@ -83,12 +84,27 @@ button,input,select,textarea{min-height:44px}input,select,textarea{font-size:16p
 .pilha tr:first-child{display:none}.pilha tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--bd)}.pilha td{border:0;padding:0;text-align:left!important}.pilha td[data-l]::before{content:attr(data-l) ' ';color:var(--mut);font-size:13px}.pilha.p2 tr{grid-template-columns:minmax(0,1fr) auto}.pilha.p2 td:nth-child(2){grid-row:2;grid-column:1/3;color:var(--red)}.macoes .hb{flex:1}.macoes button{flex:1}}
 @media print{body{background:#fff}.duas{display:block}.duas .aten{break-inside:auto;margin-bottom:18px}.li,.dia,.impl{break-inside:avoid}.kpis{grid-template-columns:repeat(5,minmax(0,1fr))!important}.kpis.q{grid-template-columns:repeat(4,minmax(0,1fr))!important}.kpis .kp:last-child{grid-column:auto!important}.kp b{font-size:17px}#lateral,.hb,button,.toast{display:none!important}.conteudo{margin:0}.topo{position:static;border:0}main{padding:0}.box,.lic,.kp,.cc{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- padrão A GestãoPro: login com nome, espera, cartões por cliente, relatório ---- */
+#fLogin label{width:100%;text-align:left;color:#D3D9DF}.sen{position:relative;display:block}.sen input{padding-right:48px}#fLogin .sen button{position:absolute;right:0;top:0;bottom:0;width:46px;min-height:0;padding:0;border:0;background:none;color:var(--mut)}#fLogin .avi{margin:0;font-size:13px;color:#C5CCD4}
+#espera{position:fixed;inset:0;z-index:120;background:#171b2080;display:grid;place-items:center;cursor:progress}#espera>div{background:#fff;color:var(--tx);border-radius:10px;padding:24px 34px;display:grid;gap:5px;justify-items:center;text-align:center;max-width:290px;box-shadow:0 12px 40px #171b2040}#espera b{font:700 17px Montserrat,Inter,sans-serif;margin-top:8px}#espera span{font-size:14px;color:var(--mut)}#espera svg{width:46px;height:46px;fill:none;stroke:var(--gr);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:vira 2s ease-in-out infinite}#espera .ar{fill:var(--ac);stroke:none}
+@keyframes vira{0%,55%{transform:rotate(0)}85%,100%{transform:rotate(180deg)}}@media(prefers-reduced-motion:reduce){#espera svg{animation:none}}
+.pe .quem{display:flex;gap:10px;align-items:center;padding:5px 8px}.pe .quem i{width:32px;height:32px;border-radius:50%;background:#8DB9D3;color:var(--gr);display:grid;place-items:center;flex:none}.pe .quem b{display:block;font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}.pe .quem div{min-width:0}.pe .quem em{padding:0}.mini .pe .quem div{display:none}.mini .pe .quem{padding:5px 4px}
+button.kp{text-align:left;align-items:stretch;justify-content:flex-start;font-weight:400;min-height:0}button.kp:hover{border-color:var(--ac);background:#fff}button.kp b{font-size:25px}button.kp .s{color:var(--ac);font-weight:600}
+.apj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:14px}.ap{display:grid;gap:6px;justify-items:stretch;justify-content:stretch;text-align:left;padding:14px 16px;font-weight:400;border-radius:8px}.ap:hover{border-color:var(--ac);background:#fff}.ap .t{display:flex;justify-content:space-between;align-items:center;gap:8px}.ap .t b{font:700 16px Montserrat,sans-serif}.ap .t .ic{color:var(--mut);transition:transform .15s}.ap .q{color:var(--mut)}.ap .q b{font:700 22px Montserrat,sans-serif;color:var(--tx)}.ap .s{font-size:13px;color:var(--mut)}.ap.on{border-color:var(--gr);box-shadow:inset 0 0 0 1px var(--gr)}.ap.on .t .ic{transform:rotate(90deg);color:var(--gr)}
+.barra2{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.lupa{position:relative;flex:1 1 260px}.lupa .ic{position:absolute;left:12px;top:11px;color:var(--mut)}.lupa input{padding-left:38px}
+#mRel .mbox{max-width:780px}#relVer{width:100%;height:44vh;border:1px solid var(--bd);border-radius:6px;background:#fff;margin-top:12px}.rl{display:grid;gap:3px;margin-bottom:12px}.rl>b{font-size:13px;color:var(--mut);font-weight:600}.av2{background:var(--yelbg);color:var(--yel);border-radius:6px;padding:10px 12px;margin:0 0 12px}button:disabled{opacity:.5;cursor:default}
+body:not(.v2) .v2{display:none!important}.so-ler .ed,.so-ler .mbox .dan,.so-ler .mbox .pri:not(.lv),.so-ler #btnOutroCli,.so-ler #btnMeta,.so-ler [data-editcli]{display:none!important}.so-ler .mbox .form,.so-ler .fasesf,.so-ler [data-tarok]{pointer-events:none}.so-cli .nc{display:none!important}
+@media(max-width:860px){.lupa .ic{top:13px}button.kp b{font-size:21px}}@media(max-width:640px){#relVer{height:32vh}.barra2 .lupa{flex-basis:100%}.barra2 button{flex:1}#topoAt{display:none}#mRel .macoes>button{flex:none;align-self:flex-start}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-projetos" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="5" rx="1.500"/><rect x="13" y="11" width="8" height="10" rx="1.500"/><rect x="3" y="14" width="8" height="7" rx="1.500"/></symbol><symbol id="i-reuniao" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-acoes" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17"/></symbol><symbol id="i-clientes" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.900.9 3 2.800 3 5.400"/></symbol><symbol id="i-impl" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.500 4L17 12H5"/></symbol><symbol id="i-cfg" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></symbol><symbol id="i-sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-lado" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17v.5"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol><symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol><symbol id="i-filtro" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.500V20l-4-2v-4.500z"/></symbol><symbol id="i-tela" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-saude" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-result" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol><symbol id="i-lic" viewBox="0 0 24 24"><path d="m13 4 7 7M10.500 6.500l7 7M15 9l-9.500 9.500a2 2 0 0 1-3-3L12 6M13 21h8"/></symbol><symbol id="i-med" viewBox="0 0 24 24"><path d="M3 15 15 3l6 6L9 21zM7 11l2 2M10 8l3 3M13 5l2 2"/></symbol><symbol id="i-tar" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-projetos" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="5" rx="1.500"/><rect x="13" y="11" width="8" height="10" rx="1.500"/><rect x="3" y="14" width="8" height="7" rx="1.500"/></symbol><symbol id="i-reuniao" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-acoes" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17"/></symbol><symbol id="i-clientes" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.900.9 3 2.800 3 5.400"/></symbol><symbol id="i-impl" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.500 4L17 12H5"/></symbol><symbol id="i-cfg" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></symbol><symbol id="i-sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-lado" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17v.5"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol><symbol id="i-env" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol><symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-olhox" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM4 20 20 4"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol><symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol><symbol id="i-filtro" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.500V20l-4-2v-4.500z"/></symbol><symbol id="i-tela" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-saude" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-result" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol><symbol id="i-lic" viewBox="0 0 24 24"><path d="m13 4 7 7M10.500 6.500l7 7M15 9l-9.500 9.500a2 2 0 0 1-3-3L12 6M13 21h8"/></symbol><symbol id="i-med" viewBox="0 0 24 24"><path d="M3 15 15 3l6 6L9 21zM7 11l2 2M10 8l3 3M13 5l2 2"/></symbol><symbol id="i-tar" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></symbol></svg>
+<div id="espera" class="oculto" role="status" aria-live="assertive"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v3.500c0 2.500 5 4 5 5.500s-5 3-5 5.500V21M17 3v3.500c0 2.500-5 4-5 5.500s5 3 5 5.500V21"/><path class="ar" d="M9 19.500c0-2 3-2 3-3.500 0 1.500 3 1.500 3 3.500z"/></svg><b id="espTxt">Salvando…</b><span id="espSub">Aguarde um instante.</span></div></div>
 <div id="login"><form id="fLogin"><img src="logo-branco.png" alt=""><h1>CHRISTIANA BARROS</h1><p>Advocacia e Consultoria Jurídica</p>
-  <input type="password" id="lSenha" placeholder="Senha" aria-label="Senha" autocomplete="current-password"><button type="submit">Entrar</button><div id="lErro" role="alert"></div></form></div>
+  <label>Seu nome<input id="lNome" autocomplete="name" maxlength="60" placeholder="Nome e sobrenome"></label>
+  <label>Senha<span class="sen"><input type="password" id="lSenha" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" id="lVer" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="ic" aria-hidden="true"><use href="#i-olho"/></svg></button></span></label>
+  <button type="submit">Entrar</button><div id="lErro" role="alert"></div><p class="avi">Seu nome e o horário ficam registrados no acesso.</p></form></div>
 <aside id="lateral" aria-label="Menu">
   <div class="lat-marca"><img src="logo-branco.png" alt=""><b>CHRISTIANA BARROS</b><span>Advocacia e Consultoria Jurídica</span></div>
   <nav id="abas">
@@ -99,16 +115,17 @@ button,input,select,textarea{min-height:44px}input,select,textarea{font-size:16p
     <button data-t="medicoes" title="Medições"><svg class="ic" aria-hidden="true"><use href="#i-med"/></svg><span>Medições</span></button>
     <button data-t="certidoes" title="Documentos"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Documentos</span><span class="n" id="nCert"></span></button>
     <div class="grp-l">Gestão</div>
-    <button data-t="tarefas" title="Tarefas"><svg class="ic" aria-hidden="true"><use href="#i-tar"/></svg><span>Tarefas</span><span class="n" id="nTar"></span></button>
+    <button data-t="tarefas" class="nc" title="Tarefas"><svg class="ic" aria-hidden="true"><use href="#i-tar"/></svg><span>Tarefas</span><span class="n" id="nTar"></span></button>
+    <button data-t="acessos" class="v2 ed nc" title="Acessos"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>Acessos</span></button>
     <button data-t="implantacao" title="Implantação" id="abaImpl"><svg class="ic" aria-hidden="true"><use href="#i-impl"/></svg><span>Implantação</span></button>
   </nav>
-  <div class="pe"><em id="tagModo">…</em><button id="btnRecolher" title="Recolher menu" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-lado"/></svg><span>Recolher menu</span></button></div>
+  <div class="pe"><div class="quem"><i><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></i><div><b id="quem">Acesso</b><em id="tagModo">…</em></div></div><button id="btnSair" title="Sair"><svg class="ic" aria-hidden="true"><use href="#i-sair"/></svg><span>Sair</span></button><button id="btnRecolher" title="Recolher menu" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-lado"/></svg><span>Recolher menu</span></button></div>
 </aside>
 <div class="veu" id="veu"></div>
 <div class="conteudo">
 <header class="topo"><button id="btnMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="lateral"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
   <div><h1 id="topoTit">Visão geral</h1><div class="small" id="topoAt"></div></div>
-  <button class="link oculto" id="btnReset">Restaurar exemplo</button><button id="btnPdf" aria-label="Apresentar ou gerar PDF"><svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg><span>Apresentar / PDF</span></button>
+  <button class="link oculto" id="btnReset">Restaurar exemplo</button><button id="btnAtualizar" aria-label="Recarregar dados" title="Recarregar dados"><svg class="ic" aria-hidden="true"><use href="#i-atualizar"/></svg></button><button id="btnPdf" aria-label="Apresentar ou gerar PDF"><svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg><span>Apresentar / PDF</span></button>
   <div class="hb"><label id="boxCli" class="oculto">Cliente <select id="selCli"></select></label></div>
 </header>
 <main>
@@ -119,27 +136,26 @@ button,input,select,textarea{min-height:44px}input,select,textarea{font-size:16p
   </section>
   <section id="t-clientes">
     <div class="kpis" id="kpiGeral"></div>
-    <div class="duas"><div>
-      <div class="cab"><h2>Clientes</h2><button class="pri" id="btnNovoCli">+ Cliente</button></div>
+      <div class="cab"><h2>Clientes</h2><button class="pri ed" id="btnNovoCli">+ Cliente</button></div>
       <div class="ccards" id="ccards"></div>
       <div class="box"><h2>Onde estamos disputando <span class="small" id="mapaRes"></span></h2>
         <div class="mapa"><svg id="mapaSvg" role="img" aria-label="Mapa do Piauí com as licitações por município"></svg>
           <div><div class="mleg"><span><i style="background:#3A6885"></i>Em andamento</span><span><i style="background:#1F7A4D"></i>Ganha</span><span><i style="background:#C5221F"></i>Perdida</span></div><div id="mapaLista"></div></div></div></div>
-    </div>
-    <aside class="box aten" aria-label="Precisa da sua atenção"><h2 class="fim">Precisa da sua atenção</h2><div id="atencao"></div></aside></div>
-    <div class="box"><h2>Agenda da semana <span class="small" id="semTxt"></span><span class="hb" style="margin-left:auto"><button id="semAnt" aria-label="Semana anterior"><svg class="ic" aria-hidden="true"><use href="#i-esq"/></svg></button><button id="semHoje">Hoje</button><button id="semProx" aria-label="Próxima semana"><svg class="ic" aria-hidden="true"><use href="#i-dir"/></svg></button><button class="pri" id="btnNovoComp">+ Compromisso</button></span></h2>
+    <div class="box"><h2>Agenda da semana <span class="small" id="semTxt"></span><span class="hb" style="margin-left:auto"><button id="semAnt" aria-label="Semana anterior"><svg class="ic" aria-hidden="true"><use href="#i-esq"/></svg></button><button id="semHoje">Hoje</button><button id="semProx" aria-label="Próxima semana"><svg class="ic" aria-hidden="true"><use href="#i-dir"/></svg></button><button class="pri ed" id="btnNovoComp">+ Compromisso</button></span></h2>
       <div class="semana" id="semana"></div>
       <p class="small" style="margin:10px 0 0">Os prazos das licitações e o vencimento dos documentos entram na agenda sozinhos.</p></div>
   </section>
 
   <section id="t-certidoes" class="oculto">
     <div class="box" id="fichaCli"></div>
-    <div class="box"><h2>Checklist de habilitação <button class="pri" id="btnNovaCert">+ Documento</button></h2><div id="listaCert"></div>
+    <div class="box"><h2>Checklist de habilitação <button class="pri ed" id="btnNovaCert">+ Documento</button></h2><div id="listaCert"></div>
       <p class="small" style="margin:10px 0 0">Cadastre uma vez: todas as licitações deste cliente usam estes documentos. Alerta 15 dias antes do vencimento. O balanço patrimonial é anual.</p></div>
   </section>
 
   <section id="t-licitacoes" class="oculto">
-    <div class="filtro"><span class="hb" id="filtroLic" style="flex:1"></span><button class="pri" id="btnNovaLic">+ Licitação</button></div>
+    <div class="apj" id="licCards"></div>
+    <div class="barra2"><div class="lupa"><svg class="ic" aria-hidden="true"><use href="#i-lupa"/></svg><input id="buscaLic" type="search" placeholder="Buscar em todos os clientes" aria-label="Buscar licitação"></div><button class="v2 oculto" id="btnRel"><svg class="ic" aria-hidden="true"><use href="#i-env"/></svg>Relatório do cliente</button><button class="pri ed" id="btnNovaLic">+ Licitação</button></div>
+    <div class="filtro hb" id="filtroLic"></div>
     <div id="listaLic"></div>
   </section>
 
@@ -148,7 +164,7 @@ button,input,select,textarea{min-height:44px}input,select,textarea{font-size:16p
   </section>
 
   <section id="t-tarefas" class="oculto">
-    <div class="box"><h2>Pendentes <button class="pri" id="btnNovaTar">+ Tarefa</button></h2><div id="listaTar"></div></div>
+    <div class="box"><h2>Pendentes <button class="pri ed" id="btnNovaTar">+ Tarefa</button></h2><div id="listaTar"></div></div>
     <div class="box"><h2>Concluídas</h2><div id="listaTarOk"></div></div>
   </section>
 
@@ -165,6 +181,7 @@ button,input,select,textarea{min-height:44px}input,select,textarea{font-size:16p
       </div>
     </div>
   </section>
+  <section id="t-acessos" class="oculto"><div class="box"><h2>Quem acessou o painel</h2><div id="tabAcessos"></div></div></section>
 </main>
 </div>
 
@@ -270,6 +287,11 @@ button,input,select,textarea{min-height:44px}input,select,textarea{font-size:16p
     <span class="hb"><button data-fechar>Fechar</button><button class="pri" id="btnSalvarCli">Salvar</button></span></div>
 </div></div>
 
+<div class="modal" id="mLista"><div class="mbox"><h3 id="liTit"></h3><div id="liCorpo"></div><div class="macoes"><span></span><button data-fechar>Fechar</button></div></div></div>
+<div class="modal" id="mRel"><div class="mbox"><h3>Relatório do cliente</h3><div id="relInfo"></div>
+  <label>Recado para o cliente (opcional)<textarea id="relRecado" rows="2" maxlength="2000"></textarea></label><button class="link" id="btnRelVer">Atualizar a prévia com o recado</button>
+  <iframe id="relVer" title="Prévia do relatório" sandbox="allow-same-origin allow-modals"></iframe>
+  <div class="macoes"><button id="btnRelImp">Imprimir / PDF</button><span class="hb"><button data-fechar>Fechar</button><button class="pri" id="btnRelEnviar">Enviar</button></span></div></div></div>
 <!-- Modal tarefa -->
 <div class="modal" id="mTar"><div class="mbox"><h3>Tarefa</h3>
   <div class="form"><input type="hidden" id="t_id"><label class="full">O que precisa ser feito<input id="t_tarefa"></label><label>Responsável<input id="t_responsavel"></label><label>Prazo<input type="date" id="t_prazo"></label><label class="full">Observações<textarea id="t_obs" rows="2"></textarea></label></div>
@@ -305,7 +327,7 @@ let DB, cliAtual = '', filtroLic = 'andamento';
 // ---------- conexão com a planilha ----------
 const API_URL = 'https://script.google.com/macros/s/AKfycbzq3sTnpzzkkJpmDKMb8obYM7yi3cwccHwd9ru4d5dgUxHu1xo7XIiZRxEI71s75e6Ncw/exec';
 let senhaApi = ''; try { senhaApi = localStorage.getItem('cb_senha') || ''; } catch {}
-let nivelApi = '', timerSalvar = null;
+let nivelApi = '', nomeAcesso = '', entrou = false, V2 = false, soCliente = '', RAW = {}, BASE = null; try { nomeAcesso = localStorage.getItem('cb_nome') || ''; } catch {}
 const FKEYS = ['f1_preparatoria','f2_edital','f3_propostas','f4_julgamento','f5_habilitacao','f6_recursal','f7_homologacao'];
 const SN = v => v ? 'Sim' : '', ehSim = v => String(v || '').trim().toLowerCase() === 'sim';
 const numBR = v => { if (typeof v === 'number') return v; const t = String(v || '').replace(/[^\d,.-]/g, ''); return t ? +(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t) || 0 : ''; };
@@ -328,7 +350,7 @@ function paraPlanilha() {
 }
 function daPlanilha(d) {
   const C = (d.Clientes || []).filter(c => c.nome).map((c,i) => ({id:c.id || 'C' + (i+1), nome:c.nome, seg:c.segmento || '', email:c.email || '', eq:ehSim(c.programa_equidade), int:ehSim(c.programa_integridade),
-    razao:c.razao_social || '', cnpj:c.cnpj || '', rep:c.representante_legal || '', end:c.endereco || '', contato:c.contato || '', tel:c.telefone || '', obs:c.observacoes || ''}));
+    razao:c.razao_social || '', cnpj:c.cnpj || '', rep:c.representante_legal || '', end:c.endereco || '', contato:c.contato || '', tel:c.telefone || '', obs:c.observacoes || '', rel:c.relatorio_em || ''}));
   const idCli = n => (C.find(c => c.nome === n || c.id === n) || {}).id || '';
   const cfg = d.config || {};
   return {clientes: C,
@@ -343,26 +365,53 @@ function daPlanilha(d) {
     tarefas: (d.Tarefas || []).filter(t => t.id && t.tarefa).map(t => ({id:t.id, tarefa:t.tarefa, responsavel:t.responsavel || '', prazo:t.prazo || '', status:t.status || 'Pendente', obs:t.obs || ''})),
     meta: +cfg.meta || 0, metaDefinida: ehSim(cfg.meta_definida), implOk: cfg.implantacao === 'concluida'};
 }
+let ocupado = false, relEspera = 0;
+function espera(txt) { ocupado = !!txt; clearTimeout(relEspera); $('espera').classList.toggle('oculto', !txt); if (!txt) return; $('espTxt').textContent = txt; $('espSub').textContent = 'Aguarde um instante.';
+  relEspera = setTimeout(() => $('espSub').textContent = 'Está demorando mais que o normal. Não feche a página.', 10000); }
+window.addEventListener('beforeunload', e => { if (ocupado) e.preventDefault(); });
+['keydown','click'].forEach(ev => document.addEventListener(ev, e => { if (ocupado) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
+function verSenha(v) { $('lSenha').type = v ? 'text' : 'password'; $('lVer').setAttribute('aria-pressed', v); $('lVer').title = v ? 'Ocultar senha' : 'Mostrar senha'; $('lVer').setAttribute('aria-label', $('lVer').title); $('lVer').querySelector('use').setAttribute('href', v ? '#i-olhox' : '#i-olho'); }
+function mostrarLogin(msg) { $('login').classList.remove('oculto'); $('lErro').textContent = msg || ''; $('lSenha').value = ''; verSenha(false); $('lNome').value = nomeAcesso; setTimeout(() => $(nomeAcesso ? 'lSenha' : 'lNome').focus(), 50); }
+const vazia = () => ({clientes:[], licitacoes:[], medicoes:[], certidoes:[], agenda:[], tarefas:[], motivos:[...MOTIVOS_BASE], meta:0});
+function sair(msg) { senhaApi = ''; nivelApi = ''; soCliente = ''; licAberto = ''; RAW = {}; BASE = null; DB = vazia(); try { localStorage.removeItem('cb_senha'); } catch {} fechar(); irPara('clientes'); render(); mostrarLogin(msg); }
+function receber(j) { V2 = j.versao >= 2; soCliente = j.cliente || ''; nivelApi = j.nivel || nivelApi;
+  RAW = Object.assign(j.parcial ? RAW : {}, j.dados); DB = daPlanilha(RAW); if (!DB.motivos.length) DB.motivos = [...MOTIVOS_BASE]; BASE = paraPlanilha();
+  if (!DB.clientes.find(c => c.id === cliAtual)) cliAtual = (DB.clientes[0] || {}).id || ''; if (soCliente) licAberto = cliAtual; if (licAberto && !DB.clientes.find(c => c.id === licAberto)) licAberto = '';
+  const b = document.body.classList; b.toggle('v2', V2); b.toggle('so-ler', nivelApi !== 'editar'); b.toggle('so-cli', !!soCliente); $('quem').textContent = nomeAcesso || 'Acesso'; }
 async function carregarApi() {
-  $('tagModo').textContent = 'Carregando…';
-  try { const j = await api('ler'); if (!j.ok) { senhaApi = ''; try { localStorage.removeItem('cb_senha'); } catch {} $('login').classList.remove('oculto'); $('lErro').textContent = 'Senha incorreta ou alterada.'; return; }
-    nivelApi = j.nivel; DB = daPlanilha(j.dados); if (!DB.motivos.length) DB.motivos = [...MOTIVOS_BASE];
-    if (!DB.clientes.find(c => c.id === cliAtual)) cliAtual = (DB.clientes[0] || {}).id || '';
-    $('login').classList.add('oculto'); $('tagModo').textContent = nivelApi === 'editar' ? 'Conectado' : 'Somente leitura'; render();
+  if (!senhaApi || !nomeAcesso) return mostrarLogin();
+  $('tagModo').textContent = 'Carregando…'; espera('Carregando os dados…');
+  try { const j = await api('ler', {nome: nomeAcesso, entrada: !entrou}); if (!j.ok) { if (!j.erro || /senha/i.test(j.erro)) { espera(''); return sair('Senha incorreta ou alterada.'); } throw new Error(j.erro); }
+    entrou = true; receber(j); $('login').classList.add('oculto'); $('tagModo').textContent = nivelApi === 'editar' ? 'Vê e edita tudo' : 'Somente consulta'; render();
   } catch (e) { $('tagModo').textContent = 'Sem conexão'; toast('Não foi possível carregar: ' + e.message); }
+  finally { espera(''); }
 }
-function enviarPlanilha() {
-  if (nivelApi !== 'editar') return toast('Esta senha permite só consulta: as alterações não serão salvas');
-  clearTimeout(timerSalvar); $('tagModo').textContent = 'Salvando…';
-  timerSalvar = setTimeout(async () => { try { const j = await api('salvarTudo', {dados: paraPlanilha()}); $('tagModo').textContent = j.ok ? 'Salvo' : 'Erro ao salvar'; if (!j.ok) toast(j.erro); }
-    catch (e) { $('tagModo').textContent = 'Erro ao salvar'; toast('Erro ao salvar: ' + e.message); } }, 700);
+// só o que mudou desde a última leitura: assim uma pessoa não apaga o trabalho da outra
+function mudancas() {
+  const A = paraPlanilha(), M = {}, cfg = {};
+  Object.keys(A).filter(n => n !== 'config').forEach(n => { const k = n === 'Motivos' ? 'motivo' : 'id', antes = new Map(BASE[n].map(r => [String(r[k]), r])), m = {novos: [], salvar: [], excluir: []};
+    A[n].forEach(r => { const b = antes.get(String(r[k])); if (!b) return m.novos.push(r); antes.delete(String(r[k])); const d = {}; Object.keys(r).forEach(c => { if (String(r[c] ?? '') !== String(b[c] ?? '')) d[c] = r[c]; }); if (Object.keys(d).length) m.salvar.push(Object.assign({[k]: r[k]}, d)); });
+    m.excluir = [...antes.keys()]; if (m.novos.length || m.salvar.length || m.excluir.length) M[n] = m; });
+  Object.keys(A.config).forEach(c => { if (String(A.config[c] ?? '') !== String(BASE.config[c] ?? '')) cfg[c] = A.config[c]; });
+  return {mudancas: M, config: cfg, vazio: !Object.keys(M).length && !Object.keys(cfg).length};
+}
+async function enviarPlanilha(msg) {
+  if (nivelApi !== 'editar') { DB = daPlanilha(RAW); render(); toast('Esta senha permite só consulta'); return false; }
+  const m = mudancas(); if (m.vazio) { if (msg) toast(msg); return true; }
+  $('tagModo').textContent = 'Salvando…'; espera('Salvando…');
+  try { const j = V2 ? await api('salvarMudancas', {mudancas: m.mudancas, config: m.config}) : await api('salvarTudo', {dados: paraPlanilha()});
+    if (!j.ok) throw new Error(j.erro || 'erro na planilha');
+    if (V2) receber(j); else BASE = paraPlanilha();
+    $('tagModo').textContent = 'Salvo'; render(); if (msg) toast(msg); return true;
+  } catch (e) { $('tagModo').textContent = 'Não salvou'; toast('Não consegui confirmar se salvou. Recarregue os dados e confira antes de tentar de novo.'); return false; }
+  finally { espera(''); }
 }
 
 // ---------- exemplo ----------
 function semDia(n) { const d = new Date(HOJE); d.setDate(d.getDate() - (d.getDay() + 6) % 7 + n); return iso(d); }
 function exemplo() { return {clientes:[], licitacoes:[], medicoes:[], certidoes:[], agenda:[], tarefas:[], motivos:[...MOTIVOS_BASE], meta:0}; }
 function carregar() { DB = exemplo(); }
-function salvarDB() { if (API_URL) { render(); enviarPlanilha(); return; } try { localStorage.setItem('cb_demo5', JSON.stringify(DB)); } catch {} render(); }
+async function salvarDB(msg) { if (ocupado) return false; if (API_URL) return enviarPlanilha(msg); render(); if (msg) toast(msg); return true; }
 const cli = id => DB.clientes.find(c => c.id === id) || {};
 const lic = id => DB.licitacoes.find(l => l.id === id) || {};
 
@@ -390,7 +439,7 @@ function renderTar() {
 function semAcento(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
 function cidadeDe(l) { let c = l.cidade || ''; if (!c) { const m = String(l.orgao || '').match(/(?:prefeitura|câmara|camara)(?: municipal)? de (.+)$/i); if (m) c = m[1]; else if (/-PI|UFPI|IFPI|estado|SEINFRA|SEDUC|governo/i.test(l.orgao || '')) c = 'Teresina'; }
   return c.split(/\s[-–\/]\s?|-PI|\/PI/)[0].trim(); }
-let mapaSel = '', telaAtual = 'clientes';
+let licAberto = '', mapaSel = '', telaAtual = 'clientes';
 function renderMapa() {
   if (typeof PI_MAPA === 'undefined' || !$('mapaSvg')) return;
   const G = {}; DB.licitacoes.forEach(l => { const c = cidadeDe(l), k = semAcento(c); if (!PI_MAPA.cid[k]) return; (G[k] ||= {nome: c, L: []}).L.push(l); });
@@ -410,14 +459,15 @@ function renderMapa() {
 function render() {
   try { renderMapa(); } catch (e) {}
   DB.tarefas ||= []; if (typeof renderTar === 'function') renderTar();
-  $('abaImpl').classList.toggle('oculto', !!DB.implOk);
+  $('abaImpl').classList.toggle('oculto', !!DB.implOk || (API_URL && nivelApi !== 'editar'));
   if ($('t-implantacao') && !$('t-implantacao').classList.contains('oculto')) renderImpl();
   $('selCli').innerHTML = DB.clientes.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('');
   $('selCli').value = cliAtual;
-  renderClientes(); renderAtencao(); renderAgenda(); renderLic(); renderMed(); renderCert(); renderRes();
+  renderClientes(); renderAcessos(); renderAgenda(); renderLic(); renderMed(); renderCert(); renderRes();
 }
 const COMUNS = ['orgao','numero','valor','objeto','cidade','portal','criterio','regime','gprop','gpropPct','gcont','prazoExec','bEq','bInt','bMe','bPont','inv'];
 function irmas(l) { return l && l.grupo ? DB.licitacoes.filter(x => x.grupo === l.grupo && x.id !== l.id) : []; }
+const kpb = (id, ...a) => kp(...a).replace('<div class="kp">', `<button class="kp" data-lista="${id}">`).replace(/<\/div>$/, '</button>');
 const kp = (ic, l, n, sub, c = '') => `<div class="kp"><div class="l">${IC(ic)}${l}</div><b class="${c}">${n}</b><div class="s">${sub}</div></div>`;
 const medido = l => DB.medicoes.filter(m => m.lic === l.id).reduce((s,m) => s + (+m.valor || 0), 0);
 const emExec = L => L.filter(l => l.resultado === 'Ganhou' && (!valorC(l) || medido(l) < valorC(l))).length;
@@ -425,7 +475,7 @@ function renderClientes() {
   const A = DB.licitacoes.filter(l => !l.resultado), G = DB.licitacoes.filter(l => l.resultado === 'Ganhou'), dp = DB.certidoes.filter(d => docSt(d).c !== 'g').length;
   const s7 = new Set(A.filter(l => { const p = proxPrazo(l); return p && p.dias !== null && p.dias <= 7; }).map(l => l.grupo || l.id)).size;
   $('kpiGeral').innerHTML = kp('clientes', 'Clientes', DB.clientes.length, 'no escritório') + kp('lic', 'Em andamento', A.length, 'soma de ' + brlc(A.reduce((s,l) => s + (+l.valor || 0), 0)))
-    + kp('reuniao', 'Prazos próximos', s7, 'atrasados ou em até 7 dias', s7 ? 'vm' : '') + kp('ok', 'Valor contratado', brlc(G.reduce((s,l) => s + valorC(l), 0)), pl(emExec(G), 'contrato em execução', 'contratos em execução')) + kp('doc', 'Documentos', dp, 'para renovar ou completar', dp ? 'am' : '');
+    + kpb('prazos', 'reuniao', 'Prazos próximos', s7, 'ver os próximos 7 dias', s7 ? 'vm' : '') + kp('ok', 'Valor contratado', brlc(G.reduce((s,l) => s + valorC(l), 0)), pl(emExec(G), 'contrato em execução', 'contratos em execução')) + kpb('docs', 'doc', 'Documentos', dp, 'ver o que falta', dp ? 'am' : '');
   $('ccards').innerHTML = DB.clientes.map(c => { const L = DB.licitacoes.filter(l => l.cliente === c.id), and = L.filter(l => !l.resultado), G = L.filter(l => l.resultado === 'Ganhou'), P = L.filter(l => l.resultado === 'Perdeu');
     const pz = and.map(l => ({l, p: proxPrazo(l)})).filter(x => x.p && x.p.data).sort((a,b) => a.p.dias - b.p.dias)[0], rd = resumoDocs(c.id);
     return `<div class="cc" data-cli="${c.id}" role="button" tabindex="0"><div class="tp"><div><h3>${esc(c.nome)}</h3><div class="small">${esc(c.seg || '')}</div></div><button class="link" data-editcli="${c.id}">Editar</button></div>
@@ -435,23 +485,29 @@ function renderClientes() {
       ${pz ? `<div class="small">Próximo prazo: <b class="${pz.p.dias <= 2 ? 'vm' : ''}">${esc(pz.p.fase)}, ${txtDias(pz.p.dias)}</b><br>${esc(pz.l.orgao)}</div>` : ''}
       <div class="rod"><span>Ver licitações</span>${IC('dir')}</div></div>`; }).join('') || '<div class="vz">Nenhum cliente ainda. Comece por “+ Cliente”.</div>';
 }
-function renderAtencao() {
-  const bl = (t, L, f, v) => `<h3>${t}<span>${L.length}</span></h3>` + (L.slice(0, 5).map(f).join('') || `<div class="vazio">${v}</div>`) + (L.length > 5 ? `<div class="small" style="padding-top:6px">e mais ${L.length - 5}</div>` : '');
+function abrirLista(q) {
+  const bl = (L, f, v) => L.map(f).join('') || `<div class="vz">${v}</div>`;
   const vistos = new Set(), PZ = DB.licitacoes.filter(l => !l.resultado).map(l => ({l, p: proxPrazo(l)})).filter(x => x.p && x.p.dias !== null && x.p.dias <= 7).sort((a,b) => a.p.dias - b.p.dias).filter(x => { const k = x.l.grupo || x.l.id; return vistos.has(k) ? false : vistos.add(k); });
-  const SD = DB.licitacoes.filter(l => !l.resultado && faseAtual(l) >= 0 && !proxPrazo(l).data);
-  const DC = DB.certidoes.map(d => ({d, s: docSt(d)})).filter(x => x.s.c !== 'g').sort((a,b) => (a.s.n ?? 99) - (b.s.n ?? 99)), TR = DB.tarefas.filter(t => t.status !== 'Concluída' && t.prazo && faltam(t.prazo) <= 2).sort((a,b) => a.prazo.localeCompare(b.prazo));
-  $('atencao').innerHTML = bl('Prazos em até 7 dias', PZ, x => `<div class="li" data-lic="${x.l.id}" role="button" tabindex="0">${esc(FASES[faseAtual(x.l)])} · ${esc(x.l.orgao)}<span class="small"><b class="${x.p.dias <= 2 ? 'vm' : ''}">${txtDias(x.p.dias)}</b> · ${[x.l, ...irmas(x.l)].map(y => esc(cli(y.cliente).nome || '')).join(' + ')}</span></div>`, 'Nenhum prazo nos próximos 7 dias.')
-    + (SD.length ? bl('Fase atual sem data', SD, l => `<div class="li" data-lic="${l.id}" role="button" tabindex="0">${esc(l.orgao)}<span class="small">${esc(l.numero)}</span></div>`, '') : '')
-    + bl('Documentos', DC, x => `<div class="li" data-cert="${x.d.id}" role="button" tabindex="0">${esc(x.d.nome)}<span class="small"><b class="${x.s.c === 'r' ? 'vm' : 'am'}">${x.s.t}</b> · ${esc(cli(x.d.cliente).nome || '')}</span></div>`, 'Todos em dia.')
-    + bl('Tarefas vencendo', TR, t => `<div class="li" data-tar="${t.id}" role="button" tabindex="0">${esc(t.tarefa)}<span class="small">${esc(t.responsavel || '')} · até ${fd(t.prazo)}</span></div>`, 'Nenhuma tarefa vencendo.');
+  const DC = DB.certidoes.map(d => ({d, s: docSt(d)})).filter(x => x.s.c !== 'g').sort((a,b) => (a.s.n ?? 99) - (b.s.n ?? 99));
+  $('liTit').textContent = q === 'prazos' ? 'Prazos atrasados ou em até 7 dias' : 'Documentos para renovar ou completar';
+  $('liCorpo').innerHTML = q === 'prazos' ? bl(PZ, x => `<div class="li" data-lic="${x.l.id}" role="button" tabindex="0">${esc(FASES[faseAtual(x.l)])} · ${esc(x.l.orgao)}<span class="small"><b class="${x.p.dias <= 2 ? 'vm' : ''}">${txtDias(x.p.dias)}</b> · ${[x.l, ...irmas(x.l)].map(y => esc(cli(y.cliente).nome || '')).join(' + ')}</span></div>`, 'Nenhum prazo nos próximos 7 dias.')
+    : bl(DC, x => `<div class="li" data-cert="${x.d.id}" role="button" tabindex="0">${esc(x.d.nome)}<span class="small"><b class="${x.s.c === 'r' ? 'vm' : 'am'}">${x.s.t}</b> · ${esc(cli(x.d.cliente).nome || '')}</span></div>`, 'Todos em dia.');
+  $('mLista').classList.add('on');
 }
+function renderAcessos() { const L = RAW.Acessos || [];
+  $('tabAcessos').innerHTML = L.length ? `<table><tr><th>Nome</th><th>Quando</th><th>Acesso</th></tr>${L.map(a => `<tr><td>${esc(a.nome)}</td><td>${esc(a.quando)}</td><td>${esc(a.acesso)}</td></tr>`).join('')}</table><p class="small" style="margin:10px 0 0">Últimos ${L.length} registros. A lista completa fica na aba Acessos da planilha.</p>` : '<div class="vz">Nenhum acesso registrado ainda.</div>'; }
 function renderLic() {
-  const L = licsCli();
+  const q = semAcento($('buscaLic').value), ver = !!(licAberto || q);
+  $('licCards').innerHTML = DB.clientes.map(c => { const A = DB.licitacoes.filter(l => l.cliente === c.id), an = A.filter(l => !l.resultado), g = A.filter(l => l.resultado === 'Ganhou').length, d = an.map(proxPrazo).filter(p => p && p.dias !== null).sort((a,b) => a.dias - b.dias)[0];
+    return `<button class="ap ${licAberto === c.id ? 'on' : ''}" data-lc="${c.id}" aria-expanded="${licAberto === c.id}"><span class="t"><b>${esc(c.nome)}</b>${IC('dir')}</span><span class="q"><b>${an.length}</b> em andamento</span><span class="s">${pl(g, 'ganha', 'ganhas')} de ${A.length}${d ? ` · próximo prazo <span class="${d.dias <= 2 ? 'vm' : ''}">${txtDias(d.dias)}</span>` : ''}</span></button>`; }).join('') || '<div class="vz">Cadastre um cliente para começar.</div>';
+  $('filtroLic').classList.toggle('oculto', !ver); $('listaLic').classList.toggle('oculto', !ver); $('btnRel').classList.toggle('oculto', !licAberto); $('buscaLic').placeholder = licAberto ? 'Buscar em ' + (cli(licAberto).nome || '') : 'Buscar em todos os clientes';
+  if (!ver) { $('listaLic').innerHTML = ''; return; }
+  const L = DB.licitacoes.filter(l => (!licAberto || l.cliente === licAberto) && (!q || semAcento([l.numero, l.orgao, l.objeto, l.cidade].join(' ')).includes(q)));
   const grupos = {andamento: L.filter(l => !l.resultado), ganhas: L.filter(l => l.resultado === 'Ganhou'), perdidas: L.filter(l => l.resultado === 'Perdeu'), todas: L};
   $('filtroLic').innerHTML = [['andamento','Em andamento'],['ganhas','Ganhas'],['perdidas','Perdidas'],['todas','Todas']].map(([k,t]) => `<button class="chip ${filtroLic === k ? 'on' : ''}" data-filtro="${k}" aria-pressed="${filtroLic === k}">${t} (${grupos[k].length})</button>`).join('');
   const lista = grupos[filtroLic].slice().sort((a,b) => { const pa = proxPrazo(a), pb = proxPrazo(b); return (pa ? pa.dias ?? 999 : 9999) - (pb ? pb.dias ?? 999 : 9999); });
   $('listaLic').innerHTML = lista.length ? lista.map(l => { const at = faseAtual(l), p = proxPrazo(l), o = ordemFases(l);
-    return `<div class="lic" data-lic="${l.id}" role="button" tabindex="0"><div class="top"><div><h3>${esc(l.numero)}<small>${esc(l.orgao)}</small></h3>
+    return `<div class="lic" data-lic="${l.id}" role="button" tabindex="0"><div class="top"><div><h3>${esc(l.numero)}<small>${esc(l.orgao)}${licAberto ? '' : ' · ' + esc(cli(l.cliente).nome || '')}</small></h3>
         <div class="inf"><div>${esc(l.objeto)}</div>
         ${irmas(l).length ? `<div><span class="selo">Mesmo edital: ${[l, ...irmas(l)].map(x => esc(cli(x.cliente).nome || '')).join(' + ')}</span></div>` : ''}
         <div class="small">${[l.cidade, l.criterio, l.regime, l.gprop === 'Sim' ? 'garantia de proposta' + (l.gpropPct ? ' ' + l.gpropPct + '%' : '') : '', l.gcont === 'Sim' ? 'garantia de contrato' : '', l.inv ? 'inversão de fases' : ''].filter(Boolean).map(esc).join(' · ')}</div>
@@ -464,7 +520,7 @@ function renderMed() {
   const C = licsCli().filter(l => l.resultado === 'Ganhou');
   $('listaMed').innerHTML = C.map(l => { const M = DB.medicoes.filter(m => m.lic === l.id).sort((a,b) => a.num - b.num);
     const vc = valorC(l), med = M.reduce((s,m) => s + (+m.valor || 0), 0), pct = vc ? med / vc : 0;
-    return `<div class="box ct"><h2><span>${esc(l.numero)} · ${esc(l.orgao)}<br><span class="small">${esc(l.objeto)}</span></span><button class="pri" data-novamed="${l.id}">+ Medição</button></h2>
+    return `<div class="box ct"><h2><span>${esc(l.numero)} · ${esc(l.orgao)}<br><span class="small">${esc(l.objeto)}</span></span><button class="pri ed" data-novamed="${l.id}">+ Medição</button></h2>
       <div class="resumoct"><div><span>Valor do contrato</span><b>${brl(vc)}</b></div><div><span>Medido (${Math.round(pct*100)}%)</span><b>${brl(med)}</b></div><div><span>Saldo</span><b>${brl(vc - med)}</b></div></div>
       <div class="barra ${pct >= 1 ? 'v' : ''}"><i style="width:${Math.min(100, pct*100)}%"></i></div>
       ${M.length ? `<table class="pilha"><tr><th>Medição</th><th>Data</th><th class="n">Executado</th><th class="n">Valor</th><th class="n">Saldo após</th></tr>${(() => { let ac = 0; return M.map(m => { ac += +m.valor || 0;
@@ -519,7 +575,7 @@ function abrirComp(id) { const a = DB.agenda.find(x => x.id === id) || {data: is
 $('btnSalvarComp').onclick = () => { const r = {}; ['id','assunto','data','hora','cliente','local'].forEach(k => r[k] = $('a_' + k).value.trim());
   if (!r.assunto || !r.data) return toast('Preencha assunto e data');
   if (!r.id) { r.id = novoId(DB.agenda, 'G'); DB.agenda.push(r); } else Object.assign(DB.agenda.find(x => x.id === r.id), r);
-  fechar(); salvarDB(); toast('Compromisso salvo'); };
+  fechar(); salvarDB('Compromisso salvo'); };
 $('btnExcComp').onclick = async () => { if (!await confirmar('Excluir este compromisso?')) return; DB.agenda = DB.agenda.filter(x => x.id !== $('a_id').value); fechar(); salvarDB(); };
 $('btnNovoComp').onclick = () => abrirComp('');
 $('semAnt').onclick = () => { semOff--; renderAgenda(); }; $('semProx').onclick = () => { semOff++; renderAgenda(); }; $('semHoje').onclick = () => { semOff = 0; renderAgenda(); };
@@ -578,7 +634,7 @@ $('btnSalvarCert').onclick = () => { const r = {}; ['id','cliente','tipo','nome'
   if (!r.tipo) r.tipo = /balan/i.test(r.nome) ? 'Balanço patrimonial' : 'Certidão';
   if (!r.nome) return toast('Preencha o nome do documento');
   if (!r.id) { r.id = novoId(DB.certidoes, 'D'); DB.certidoes.push(r); } else Object.assign(DB.certidoes.find(x => x.id === r.id), r);
-  fechar(); salvarDB(); toast('Documento salvo'); };
+  fechar(); salvarDB('Documento salvo'); };
 $('btnExcCert').onclick = async () => { if (!await confirmar('Excluir este documento?')) return; DB.certidoes = DB.certidoes.filter(x => x.id !== $('d_id').value); fechar(); salvarDB(); };
 $('btnNovaCert').onclick = () => abrirCert('');
 
@@ -620,7 +676,7 @@ $('btnSalvarLic').onclick = () => {
   if (!r.id) { r.id = novoId(DB.licitacoes, 'L'); DB.licitacoes.push(r); } else Object.assign(DB.licitacoes.find(x => x.id === r.id), r);
   const atual = DB.licitacoes.find(x => x.id === r.id);
   irmas(atual).forEach(o => { COMUNS.forEach(k => o[k] = atual[k]); o.fases = o.fases.map((f,i) => ({ok: f.ok, data: atual.fases[i].data})); });
-  fechar(); salvarDB(); toast('Licitação salva');
+  fechar(); salvarDB('Licitação salva');
 };
 $('btnOutroCli').onclick = async () => {
   const l = DB.licitacoes.find(x => x.id === $('l_id').value); if (!l) return toast('Salve a licitação primeiro');
@@ -631,7 +687,7 @@ $('btnOutroCli').onclick = async () => {
   l.grupo ||= 'G' + Date.now().toString(36);
   const nova = Object.assign(JSON.parse(JSON.stringify(l)), {id: novoId(DB.licitacoes, 'L'), cliente: c.id, resultado: '', motivo: '', valorC: '', obs: ''});
   nova.fases = nova.fases.map((f,i) => ({data: f.data, ok: i < 3 ? f.ok : false}));
-  DB.licitacoes.push(nova); salvarDB(); toast(c.nome + ' incluída nesta licitação'); abrirLic(nova.id);
+  DB.licitacoes.push(nova); fechar(); if (!await salvarDB(c.nome + ' incluída nesta licitação')) return; const nv = DB.licitacoes.filter(x => x.grupo === l.grupo && x.cliente === c.id).pop(); if (nv) abrirLic(nv.id);
 };
 $('btnExcLic').onclick = async () => { const id = $('l_id').value; if (!await confirmar('Excluir esta licitação?')) return;
   DB.licitacoes = DB.licitacoes.filter(l => l.id !== id); DB.medicoes = DB.medicoes.filter(m => m.lic !== id); fechar(); salvarDB(); };
@@ -647,7 +703,7 @@ $('btnSalvarMed').onclick = () => { const r = {}; ['id','lic','num','data','pct'
   if (!r.valor) return toast('Informe o valor ou o percentual');
   r.num = +r.num; r.pct = +r.pct; r.valor = +r.valor;
   if (!r.id) { r.id = novoId(DB.medicoes, 'M'); DB.medicoes.push(r); } else Object.assign(DB.medicoes.find(x => x.id === r.id), r);
-  fechar(); salvarDB(); toast('Medição salva'); };
+  fechar(); salvarDB('Medição salva'); };
 $('btnExcMed').onclick = async () => { if (!await confirmar('Excluir esta medição?')) return; DB.medicoes = DB.medicoes.filter(x => x.id !== $('m_id').value); fechar(); salvarDB(); };
 
 function abrirCli(id) { const c = cli(id); $('c_id').value = c.id || ''; CAMPOS_CLI.forEach(k => $('c_' + k).value = c[k] || ''); $('c_nome').value = c.nome || ''; $('c_seg').value = c.seg || ''; $('c_eq').checked = !!c.eq; $('c_int').checked = !!c.int;
@@ -655,19 +711,22 @@ function abrirCli(id) { const c = cli(id); $('c_id').value = c.id || ''; CAMPOS_
 $('btnSalvarCli').onclick = () => { const r = {id: $('c_id').value, nome: $('c_nome').value.trim(), seg: $('c_seg').value.trim(), eq: $('c_eq').checked, int: $('c_int').checked}; CAMPOS_CLI.forEach(k => r[k] = $('c_' + k).value.trim());
   if (!r.nome) return toast('Preencha o nome');
   if (!r.id) { r.id = novoId(DB.clientes, 'C'); DB.clientes.push(r); cliAtual = r.id; criarChecklist(r.id); } else Object.assign(DB.clientes.find(x => x.id === r.id), r);
-  fechar(); salvarDB(); toast('Cliente salvo'); };
+  fechar(); salvarDB('Cliente salvo'); };
 $('btnExcCli').onclick = async () => { const id = $('c_id').value;
   if (DB.licitacoes.some(l => l.cliente === id) || DB.certidoes.some(d => d.cliente === id)) return toast('Este cliente tem licitações cadastradas');
   if (!await confirmar('Excluir este cliente?')) return; DB.clientes = DB.clientes.filter(c => c.id !== id); cliAtual = (DB.clientes[0] || {}).id || ''; fechar(); salvarDB(); };
 
 // ---------- eventos ----------
-$('fLogin').onsubmit = async e => { e.preventDefault();
-  if (API_URL) { $('lErro').textContent = 'Verificando…'; senhaApi = $('lSenha').value.trim();
-    try { const j = await api('verificar'); if (!j.ok) { $('lErro').textContent = 'Senha incorreta.'; return; } try { localStorage.setItem('cb_senha', senhaApi); } catch {} $('lErro').textContent = ''; carregarApi(); }
-    catch (er) { $('lErro').textContent = 'Não foi possível conectar.'; } return; }
-};
-if (API_URL) { if (senhaApi) carregarApi(); else setTimeout(() => $('lSenha').focus(), 50); }
-else $('login').classList.add('oculto');
+$('lVer').onclick = () => { verSenha($('lSenha').type === 'password'); $('lSenha').focus(); };
+['lNome','lSenha'].forEach(id => $(id).addEventListener('input', () => $('lErro').textContent = ''));
+$('fLogin').onsubmit = async e => { e.preventDefault(); const n = $('lNome').value.trim().replace(/\s+/g, ' '), p = $('lSenha').value.trim();
+  if (n.length < 2) { $('lErro').textContent = 'Digite o seu nome.'; $('lNome').focus(); return; } if (!p) { $('lErro').textContent = 'Digite a senha.'; return; }
+  $('lErro').textContent = 'Verificando…'; senhaApi = p;
+  try { const j = await api('verificar'); if (!j.ok) { senhaApi = ''; $('lErro').textContent = !j.erro || /incorreta/i.test(j.erro) ? 'Senha incorreta (atenção a maiúsculas e espaços).' : j.erro; return; }
+    nomeAcesso = n; entrou = false; verSenha(false); try { localStorage.setItem('cb_senha', p); localStorage.setItem('cb_nome', n); } catch {} $('lErro').textContent = ''; carregarApi(); }
+  catch (er) { senhaApi = ''; $('lErro').textContent = 'Não foi possível conectar.'; } };
+$('btnSair').onclick = () => sair(); $('btnAtualizar').onclick = () => { fechar(); carregarApi(); };
+if (!API_URL) $('login').classList.add('oculto');
 function etapasImpl() {
   const C = DB.clientes, D = DB.certidoes, L = DB.licitacoes;
   const fichaOk = C.length && C.every(c => c.cnpj && c.razao && (c.email || c.tel));
@@ -692,29 +751,32 @@ function renderImpl() {
     <button class="${e.ok ? '' : 'pri'}" data-impl="${i}">${e.ok ? 'Revisar' : e.b}</button></div>`).join('');
   $('implEtapas').querySelectorAll('[data-impl]').forEach(b => b.onclick = () => E[+b.dataset.impl].f());
   $('implFim').innerHTML = n === E.length ? `<div class="impl-pronto"><h2>Sistema pronto</h2><span>Todas as etapas foram concluídas.</span><button class="pri" id="btnConcluirImpl">Concluir implantação</button></div>` : '';
-  if ($('btnConcluirImpl')) $('btnConcluirImpl').onclick = () => { DB.implOk = true; salvarDB(); irPara('clientes'); };
+  if ($('btnConcluirImpl')) $('btnConcluirImpl').onclick = () => { DB.implOk = true; irPara('clientes'); salvarDB(); };
 }
 function irPara(t) { document.querySelectorAll('#abas button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
   if (t === 'implantacao') renderImpl();
-  telaAtual = t; if (t === 'clientes' || t === 'tarefas' || t === 'implantacao') $('boxCli').classList.add('oculto'); else $('boxCli').classList.remove('oculto'); menu(false);
-  const NOMES = {clientes:'Visão geral', resultados:'Resultados', licitacoes:'Licitações', medicoes:'Medições', certidoes:'Documentos', tarefas:'Tarefas', implantacao:'Implantação'}; if ($('topoTit')) $('topoTit').textContent = NOMES[t] || '';
-  ['clientes','licitacoes','medicoes','certidoes','resultados','implantacao','tarefas'].forEach(s => $('t-' + s).classList.toggle('oculto', s !== t)); window.scrollTo(0,0); }
+  telaAtual = t; if (['clientes','licitacoes','tarefas','implantacao','acessos'].includes(t)) $('boxCli').classList.add('oculto'); else $('boxCli').classList.remove('oculto'); menu(false);
+  const NOMES = {clientes:'Visão geral', resultados:'Resultados', licitacoes:'Licitações', medicoes:'Medições', certidoes:'Documentos', tarefas:'Tarefas', implantacao:'Implantação', acessos:'Acessos'}; if ($('topoTit')) $('topoTit').textContent = NOMES[t] || '';
+  ['clientes','licitacoes','medicoes','certidoes','resultados','implantacao','tarefas','acessos'].forEach(s => $('t-' + s).classList.toggle('oculto', s !== t)); window.scrollTo(0,0); }
 $('abas').onclick = e => { const b = e.target.closest('button'); if (b) irPara(b.dataset.t); };
 document.addEventListener('click', e => {
   if (e.target.classList.contains('modal')) return e.target.id === 'mDlg' ? fimDlg(false) : fechar();
   if (e.target.matches('[data-tarok]')) return;
-  const t = e.target.closest('[data-fechar],[data-ir],[data-tar],[data-editcli],[data-comp],[data-cert],[data-cli],[data-filtro],[data-lic],[data-novamed],[data-med]'); if (!t) return;
+  const t = e.target.closest('[data-fechar],[data-lista],[data-lc],[data-ir],[data-tar],[data-editcli],[data-comp],[data-cert],[data-cli],[data-filtro],[data-lic],[data-novamed],[data-med]'); if (!t) return;
   const d = t.dataset;
   if (d.fechar !== undefined) return fechar();
   if (d.editcli) { e.stopPropagation(); return abrirCli(d.editcli); }
-  if (d.cli) { cliAtual = d.cli; render(); return irPara('licitacoes'); }
+  if (d.cli) { cliAtual = licAberto = d.cli; $('buscaLic').value = ''; render(); return irPara('licitacoes'); }
+  if (d.lista) return abrirLista(d.lista);
+  if (d.lc) { licAberto = licAberto === d.lc && !soCliente ? '' : d.lc; if (licAberto) cliAtual = licAberto; $('buscaLic').value = ''; filtroLic = 'andamento'; render(); const b = document.querySelector(`[data-lc="${d.lc}"]`); if (b) b.focus({preventScroll: true}); return; }
   if (d.filtro) { filtroLic = d.filtro; return renderLic(); }
   if (d.ir) return irPara(d.ir);
   if (d.tar) return abrirTar(d.tar);
   if (d.comp) return abrirComp(d.comp);
-  if (d.cert) return abrirCert(d.cert);
+  if (d.cert) { fechar(); return abrirCert(d.cert); }
   if (d.novamed) return abrirMed('', d.novamed);
   if (d.med) return abrirMed(d.med);
+  if (t.closest('#mLista')) fechar();
   if (d.lic) return abrirLic(d.lic);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('mDlg').classList.contains('on')) fimDlg(false); else { fechar(); menu(false); } }
@@ -724,21 +786,33 @@ $('btnMenu').onclick = () => menu(true); $('veu').onclick = () => menu(false); $
 const recolher = v => { document.body.classList.toggle('mini', v); $('btnRecolher').setAttribute('aria-pressed', v); };
 $('btnRecolher').onclick = () => { const v = !document.body.classList.contains('mini'); recolher(v); try { localStorage.setItem('cb_menu', v ? '1' : ''); } catch {} };
 try { recolher(localStorage.getItem('cb_menu') === '1'); } catch {}
+$('buscaLic').oninput = renderLic;
 $('selCli').onchange = () => { cliAtual = $('selCli').value; render(); };
 $('btnNovaLic').onclick = () => abrirLic('');
 $('btnMeta').onclick = async () => { if (!await dialogo('Meta do ano', `<label>Quanto o escritório quer conquistar em contratos (R$)<input id="dMeta" inputmode="numeric" value="${DB.meta || ''}"></label>`, 'Salvar')) return; const n = +$('dMeta').value.replace(/,\d*$/, '').replace(/\D/g, ''); if (n > 0) { DB.meta = n; DB.metaDefinida = true; salvarDB(); } };
 function abrirTar(id) { const t = DB.tarefas.find(x => x.id === id) || {responsavel: 'Christiana'}; ['id','tarefa','responsavel','prazo','obs'].forEach(k => $('t_' + k).value = t[k] || ''); $('btnExcTar').style.display = id ? '' : 'none'; $('mTar').classList.add('on'); }
 $('btnNovaTar').onclick = () => abrirTar('');
 $('btnSalvarTar').onclick = () => { const r = {}; ['id','tarefa','responsavel','prazo','obs'].forEach(k => r[k] = $('t_' + k).value.trim()); if (!r.tarefa) return toast('Descreva a tarefa');
-  if (!r.id) { r.id = novoId(DB.tarefas, 'T'); r.status = 'Pendente'; DB.tarefas.push(r); } else Object.assign(DB.tarefas.find(x => x.id === r.id), r); fechar(); salvarDB(); toast('Tarefa salva'); };
+  if (!r.id) { r.id = novoId(DB.tarefas, 'T'); r.status = 'Pendente'; DB.tarefas.push(r); } else Object.assign(DB.tarefas.find(x => x.id === r.id), r); fechar(); salvarDB('Tarefa salva'); };
 $('btnExcTar').onclick = async () => { if (!await confirmar('Excluir esta tarefa?')) return; DB.tarefas = DB.tarefas.filter(x => x.id !== $('t_id').value); fechar(); salvarDB(); };
 document.addEventListener('change', e => { const id = e.target.dataset && e.target.dataset.tarok; if (!id) return; const t = DB.tarefas.find(x => x.id === id); if (!t) return;
-  t.status = e.target.checked ? 'Concluída' : 'Pendente'; salvarDB(); toast(e.target.checked ? 'Tarefa concluída' : 'Tarefa reaberta'); });
+  t.status = e.target.checked ? 'Concluída' : 'Pendente'; salvarDB(e.target.checked ? 'Tarefa concluída' : 'Tarefa reaberta'); });
+let relCli = '';
+async function pedirRel(mandar) { const j = await api('relatorio', {cliente: relCli, recado: $('relRecado').value.trim(), enviar: mandar}); if (!j.ok) throw new Error(j.erro); if (j.dados) { receber(j); render(); } return j; }
+async function verRel() { $('btnRelEnviar').disabled = $('btnRelImp').disabled = true; $('relInfo').innerHTML = '<p class="small">Montando o relatório…</p>'; const id = relCli;
+  try { const j = await pedirRel(false); if (relCli !== id) return;
+    $('relInfo').innerHTML = (j.enviado_em ? `<p class="av2">Último envio em ${esc(j.enviado_em)}. Enviar de novo manda outro e-mail.</p>` : '') + (j.email ? `<div class="rl"><b>Vai receber</b><span>${esc(j.nome)} <span class="small">${esc(j.email)}</span></span></div>` : `<p class="av2">Este cliente não tem e-mail no cadastro. <button class="link" id="relMail">Cadastrar e-mail</button></p>`);
+    if ($('relMail')) $('relMail').onclick = () => { fechar(); abrirCli(relCli); $('c_email').focus(); };
+    $('relVer').srcdoc = j.html; $('btnRelImp').disabled = false; $('btnRelEnviar').disabled = !j.email || nivelApi !== 'editar'; }
+  catch (e) { $('relInfo').innerHTML = `<p class="av2">${esc(e.message)}</p>`; } }
+$('btnRel').onclick = () => { relCli = licAberto; $('relRecado').value = ''; $('relVer').srcdoc = ''; $('mRel').classList.add('on'); verRel(); };
+$('btnRelVer').onclick = verRel; $('btnRelImp').onclick = () => { $('relVer').contentWindow.focus(); $('relVer').contentWindow.print(); };
+$('btnRelEnviar').onclick = async () => { if (ocupado) return; espera('Enviando o relatório…'); try { await pedirRel(true); fechar(); toast('Relatório enviado'); } catch (e) { toast(e.message); } finally { espera(''); } };
 $('btnPdf').onclick = () => window.print();
 $('topoAt').textContent = 'Situação em ' + new Date().toLocaleDateString('pt-BR', {day:'2-digit', month:'long', year:'numeric'});
 $('btnReset').onclick = async () => { if (!await dialogo('Voltar aos dados de exemplo?', '<p class="small" style="margin:0">As alterações feitas neste exemplo serão perdidas.</p>', 'Restaurar')) return; DB = exemplo(); cliAtual = 'C1'; salvarDB(); };
 
-if (API_URL) { DB = {clientes:[], licitacoes:[], medicoes:[], certidoes:[], agenda:[], motivos:[...MOTIVOS_BASE], meta:0}; $('btnReset').classList.add('oculto'); render(); } else { carregar(); render(); }
+DB = API_URL ? vazia() : exemplo(); $('btnReset').classList.add('oculto'); render(); if (API_URL) carregarApi();
 $('l_cliente').addEventListener('change', () => { $('l_empresa').innerHTML = painelEmpresa({cliente: $('l_cliente').value, fases: FASES.map((_,i) => ({data: ($('fdt' + i) || {}).value || ''}))}); });
 </script>
 </body>
