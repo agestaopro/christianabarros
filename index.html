@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christiana Barros · Gestão de Licitações</title>
+<link rel="icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap">
+<style>
+/* Christiana Barros · grafite + azul-aço. Vermelho só para perdida/atraso, verde só para ganha/em dia. */
+:root{color-scheme:light;--gr:#2B3038;--gr2:#3A414C;--ac:#3A6885;--ac2:#2F566F;--acl:#E8EFF4;--ou:var(--ac);--bg:#F3F5F6;--card:#fff;--bd:#DFE4E8;--tx:#22282F;--mut:#5C6670;--f1:#F8F9FA;--f2:#E9EDF0;
+--red:#C5221F;--redbg:#FCE9E7;--yel:#7A5000;--yelbg:#FCF1DA;--grn:#1F7A4D;--grnbg:#E4F4EB;--lado:224px}
+*{box-sizing:border-box}[hidden],.oculto{display:none!important}
+body{margin:0;font:14px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{margin:0}h1,h2,.cc h3,.mbox h3,.kp b,.impl .txt>b,.dest{font-family:Montserrat,Inter,sans-serif;font-weight:700}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.small{font-size:13px;color:var(--mut)}.vm{color:var(--red)}.vd{color:var(--grn)}.am{color:var(--yel)}
+button{font:600 14px Inter,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 14px;border:1px solid var(--bd);border-radius:6px;background:#fff;color:var(--tx);cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:var(--f1);border-color:#C4CCD3}button.pri{background:var(--ac);border-color:var(--ac);color:#fff}button.pri:hover{background:var(--ac2)}
+button.dan{color:var(--red);border-color:#EBC6C3}button.dan:hover{background:var(--redbg)}button.link{border:0;background:none;color:var(--ac);padding:4px 2px;min-height:32px}button.link:hover{text-decoration:underline}
+input,select,textarea{font:inherit;font-size:15px;width:100%;min-height:40px;padding:8px 11px;border:1px solid #CBD3DA;border-radius:6px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:17px!important;height:17px;min-height:0;flex:none;accent-color:var(--ac)}label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--mut)}
+:focus-visible{outline:3px solid #8DB4CC;outline-offset:2px}
+/* menu */
+#lateral{position:fixed;inset:0 auto 0 0;width:var(--lado);background:var(--gr);color:#fff;display:flex;flex-direction:column;z-index:9;transition:width .18s;overflow:hidden}
+.lat-marca{padding:18px 12px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid #ffffff1f}.lat-marca img{width:92px;margin-bottom:9px}.lat-marca b{font:600 13px Montserrat,sans-serif;letter-spacing:.07em;white-space:nowrap}.lat-marca span{font-size:11.5px;color:#C5CCD4;white-space:nowrap}
+#abas{flex:1;overflow:hidden auto;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.grp-l{font-size:12px;color:#A9B2BC;font-weight:500;padding:12px 12px 3px;white-space:nowrap}
+#abas button,.pe button{width:100%;justify-content:flex-start;gap:12px;min-height:40px;padding:0 12px;border:0;background:none;color:#D3D9DF;font-weight:500;white-space:nowrap}#abas button:hover,.pe button:hover{background:#ffffff14;color:#fff}
+#abas button.on{background:#ffffff21;color:#fff;font-weight:600;box-shadow:inset 3px 0 0 #8DB9D3}#abas .ic{width:20px;height:20px}#abas .n{margin-left:auto;background:#fff;color:var(--gr);border-radius:9px;padding:0 7px;font-size:12px;font-weight:700;line-height:18px}
+.pe{padding:8px 10px;border-top:1px solid #ffffff1f}.pe em{display:block;font-style:normal;font-size:13px;color:#C5CCD4;padding:5px 12px}
+.conteudo{margin-left:var(--lado);min-height:100vh;transition:margin .18s}
+.mini{--lado:68px}.mini .lat-marca{padding:14px 8px}.mini .lat-marca img{width:46px;margin:0}.mini .lat-marca b,.mini .lat-marca span,.mini #abas button span:not(.n),.mini .grp-l,.mini .pe span,.mini .pe em{display:none}.mini #abas .n{position:absolute;left:36px;font-size:10px;padding:0 5px;line-height:15px;margin-top:-18px}
+.veu{display:none;position:fixed;inset:0;background:#171b20a6;z-index:8}#btnMenu{display:none}
+.topo{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;padding:10px 24px;min-height:64px}.topo>div:first-of-type{flex:1;min-width:0}.topo h1{font-size:19px;line-height:1.25}.topo .hb label{flex-direction:row;align-items:center;gap:8px}.topo select{width:auto;max-width:220px}
+.hb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}main{max-width:1320px;margin:0 auto;padding:20px 24px 48px}
+/* blocos */
+.box,.cc,.kp,.impl,.impl-topo,.impl-pronto,.lic{background:#fff;border:1px solid var(--bd);border-radius:8px}
+.box{padding:16px 18px;margin-bottom:18px}.box h2,.cab h2{font-size:16px;line-height:1.35}.box h2,.cab{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}.box h2 .small{font:400 13px Inter,sans-serif}.box h2.fim{margin-bottom:4px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}.kpis.q{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kp{padding:13px 16px;display:flex;flex-direction:column;gap:3px}.kp .l{font-size:13px;font-weight:500;color:var(--mut);display:flex;gap:8px;align-items:center}.kp .l .ic{color:var(--ac)}.kp b{font-size:25px;line-height:1.2;letter-spacing:-.02em}.kp .s{font-size:13px;color:var(--mut)}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-bottom:18px}
+.cc{padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:10px}.cc:hover,.lic:hover{border-color:var(--ac);box-shadow:0 2px 10px #2b303812}.cc h3{font-size:16px;line-height:1.3}.cc .tp{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tri div{background:var(--f1);border-radius:6px;padding:8px 10px}.tri b{display:block;font:700 20px/1.2 Montserrat,sans-serif}.tri span{font-size:12.5px;color:var(--mut)}
+.ln{display:flex;justify-content:space-between;gap:10px;font-size:14px}.ln span{color:var(--mut)}.cc .rod{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--bd);margin-top:auto;padding-top:8px}.cc .rod span{color:var(--ac);font-weight:600}
+.barra{height:8px;background:var(--f2);border-radius:9px;overflow:hidden}.barra i{display:block;height:100%;background:var(--ac);border-radius:9px}.barra.v i{background:#4BA57A}.barra.r i{background:var(--red)}
+.aten h3{font-size:14px;display:flex;justify-content:space-between;margin:14px 0 2px}.aten h3 span{color:var(--mut);font-weight:500}.li{padding:9px 6px;margin:0 -6px;border-bottom:1px solid var(--bd);cursor:pointer;overflow-wrap:anywhere;font-weight:500}.li:hover{background:var(--f1)}.li .small{display:block;font-weight:400}
+.vazio{color:var(--mut);padding:8px 0}.vz{display:flex;gap:10px;align-items:center;padding:12px;border:1px dashed #C9D1D8;border-radius:6px;background:var(--f1);color:var(--mut)}
+.st,.cd,.res,.tipo,.selo{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:5px;white-space:nowrap}
+.g{background:var(--grnbg);color:#17603C}.y{background:var(--yelbg);color:var(--yel)}.r{background:var(--redbg);color:#9C1A17}.k{background:var(--f2);color:#4A545E}.a{background:var(--acl);color:var(--ac2)}
+.tipo{background:var(--f2);color:#4A545E;font-size:12px;padding:0 7px;margin-left:8px}.selo{background:var(--acl);color:var(--ac2);white-space:normal}
+/* licitações */
+.filtro{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.filtro .pri{margin-left:auto}.chip{min-height:36px;font-weight:500}.chip.on,.chip.on:hover{background:var(--gr);border-color:var(--gr);color:#fff}
+.lic{padding:16px 18px;margin-bottom:12px;cursor:pointer}.lic .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}.lic h3{font-size:16px;line-height:1.35}.lic h3 small{font-size:14px;font-weight:500;color:var(--mut);display:block}.lic .inf{display:grid;gap:4px;margin-top:6px}.lic .dir{text-align:right;display:grid;gap:4px;align-content:start;justify-items:end}.lic .dir b{font:700 17px Montserrat,sans-serif}
+.fases{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}.fs{font-size:12.5px;color:var(--mut);line-height:1.3}.fs i{display:block;height:7px;border-radius:4px;background:var(--f2);margin-bottom:5px}.fs.ok i{background:#8FB0C4}.fs.at i{background:var(--ac)}.fs.at{color:var(--ac2);font-weight:700}.fs.na{opacity:.6}.fcel{display:none}
+/* medições */
+.resumoct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.resumoct div{background:var(--f1);border-radius:6px;padding:10px 12px}.resumoct span{font-size:13px;color:var(--mut)}.resumoct b{display:block;font:700 18px Montserrat,sans-serif;overflow-wrap:anywhere}.ct .barra{margin-bottom:14px}.ct h2 .small{display:block}
+table{width:100%;border-collapse:collapse}th{font-size:13px;font-weight:600;color:var(--mut);background:var(--f1);padding:9px 12px;text-align:left}td{padding:10px 12px;border-bottom:1px solid var(--bd);vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}tr.cl{cursor:pointer}tr.cl:hover td{background:var(--f1)}
+/* resultados */
+.res-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}#anos{display:flex;gap:8px;margin-bottom:14px}
+.termo{text-align:center}.termo h2{text-align:left}.tt{position:relative;width:150px;height:290px;margin:4px auto 10px}.tubo{position:absolute;left:58px;top:0;width:34px;height:236px;border-radius:17px 17px 0 0;background:var(--f2);overflow:hidden}.tubo i{position:absolute;inset:auto 0 0;background:var(--ac);transition:height .6s}.bulbo{position:absolute;left:37px;top:214px;width:76px;height:76px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 19px Montserrat,sans-serif}.esc{position:absolute;left:100px;font-size:12px;color:var(--mut);border-top:1px solid #BFC8CF;padding-left:8px;line-height:1;width:50px;text-align:left;padding-top:3px}.dest{font-size:21px}
+.mot{display:grid;grid-template-columns:200px minmax(0,1fr) 100px;gap:12px;align-items:center;padding:8px 0}.mot>:last-child{text-align:right}
+/* mapa e agenda */
+.mapa{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}#mapaSvg{width:100%;height:auto;max-height:430px}#mapaSvg .pt{cursor:pointer}#mapaSvg .pt:hover circle,#mapaSvg .sel circle{stroke:var(--gr);stroke-width:2.5}
+.mleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:6px}.mleg i,.ml i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.mcid{padding:8px 0;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;gap:2px 12px;flex-wrap:wrap}.ml{cursor:pointer;width:100%;padding:3px 0}.ml:hover{color:var(--ac)}
+.semana{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.dia{background:#E9EDF0;border-radius:6px;padding:10px;min-height:110px}.dia.hoje{background:var(--acl);box-shadow:inset 0 3px 0 var(--ac)}.dia h4{font-size:13px;margin-bottom:8px}.ev{background:#fff;border:1px solid var(--bd);border-radius:5px;padding:8px 10px;margin-bottom:7px;font-size:13px;cursor:pointer;overflow-wrap:anywhere}.ev:hover{border-color:var(--ac)}.ev b{display:block;line-height:1.35}.ev .tg{font-size:12px;font-weight:600;color:var(--ac2)}.ev .tg.c{color:var(--mut)}
+/* documentos e tarefas */
+.ficha{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px 20px}.ficha b{display:block;font-weight:500;overflow-wrap:anywhere}.grp{font-weight:600;margin:18px 0 2px;display:flex;justify-content:space-between}.grp:first-child{margin-top:0}
+.cert,.tar{display:grid;grid-template-columns:minmax(0,1fr) auto 120px;gap:14px;align-items:center;padding:10px 6px;margin:0 -6px;border-bottom:1px solid var(--bd);cursor:pointer}.cert:hover,.tar:hover{background:var(--f1)}.cert .st{justify-self:end}.cert b{font-weight:500}.tar{grid-template-columns:22px minmax(0,1fr) auto}.tar .tx b{display:block;font-weight:500}.tar.ok b{text-decoration:line-through;color:var(--mut)}
+/* implantação */
+.impl-topo{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 22px;margin-bottom:14px}.impl-topo h2{font-size:18px}.impl{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;margin-bottom:10px}.impl .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--f2)}.impl.ok .num{background:var(--grnbg);color:var(--grn)}.impl .txt{display:grid;gap:3px}.impl .txt>b{font-size:15px}.impl-st{font-size:13px;font-weight:600;color:var(--yel)}.impl.ok .impl-st{color:var(--grn)}.impl-pronto{display:grid;gap:8px;justify-items:center;padding:22px;text-align:center}
+/* formulários */
+.modal{position:fixed;inset:0;background:#171b20a6;display:none;align-items:center;justify-content:center;padding:14px;z-index:12}.modal.on{display:flex}#mDlg{z-index:14}.mbox{background:#fff;border-radius:10px;padding:20px 22px;width:100%;max-width:720px;max-height:94vh;overflow:auto}#mDlg .mbox,#mTar .mbox{max-width:460px}.mbox h3{font-size:18px;margin-bottom:14px}.mbox h3 .small{font:400 13px Inter,sans-serif}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form .full{grid-column:1/-1}.fasesf{display:grid;gap:6px}.ff{display:grid;grid-template-columns:20px minmax(0,1fr) 160px;gap:10px;align-items:center;padding:8px 10px;border-radius:6px;background:var(--f1)}.ff.at{background:var(--acl);box-shadow:inset 3px 0 0 var(--ac)}.emp{background:var(--f1);border-radius:6px;padding:12px 14px}.dl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--bd);font-size:13px}
+.macoes{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;position:sticky;bottom:-20px;background:#fff;border-top:1px solid var(--bd);margin:18px -22px -20px;padding:12px 22px}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--gr);color:#fff;padding:11px 18px;border-radius:6px;display:none;z-index:20;max-width:92vw}
+#login{position:fixed;inset:0;z-index:100;background:var(--gr);display:grid;place-items:center;padding:16px}#fLogin{width:100%;max-width:340px;display:grid;gap:12px;justify-items:center;text-align:center;color:#fff}#fLogin img{width:168px}#fLogin h1{font:600 20px Montserrat,sans-serif;letter-spacing:.07em;margin-top:8px}#fLogin p{margin:0 0 12px;color:#C5CCD4}#fLogin input,#fLogin button{width:100%;min-height:46px}#fLogin button{background:#fff;color:var(--gr);border-color:#fff}#lErro{color:#FFC9C4;min-height:20px}
+@media(max-width:1180px){.duas .aten{order:-1;margin:0}.duas{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){#lateral,.mini #lateral{width:264px;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s}.menu #lateral{transform:none;visibility:visible}.menu .veu{display:block}.conteudo,.mini .conteudo{margin:0}#btnRecolher{display:none}#btnMenu{display:inline-flex;width:44px;padding:0}
+button,input,select,textarea{min-height:44px}input,select,textarea{font-size:16px}input[type=checkbox]{width:21px!important;height:21px;min-height:0}.topo{padding:8px 14px;gap:10px;flex-wrap:wrap}.topo .hb{width:100%}.topo .hb:not(:has(label:not(.oculto))){display:none}.topo .hb label{flex:1}.topo .hb select{flex:1;max-width:none}#btnPdf span{display:none}main{padding:14px 14px 44px}
+.kpis,.kpis.q{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpis:not(.q) .kp:last-child{grid-column:1/-1}.kp{padding:12px 14px}.kp b{font-size:21px}.res-grid,.mapa,.semana{grid-template-columns:minmax(0,1fr)}#mapaSvg{max-height:330px}.dia{min-height:0}.dia:not(:has(.ev)){display:flex;justify-content:space-between}.dia:not(:has(.ev)) h4{margin:0}}
+@media(max-width:640px){.box{padding:14px}.lic{padding:14px}.lic .top{grid-template-columns:minmax(0,1fr)}.lic .dir{text-align:left;justify-items:start}.fs span{display:none}.fcel{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--ac2)}.filtro .pri{margin:0;width:100%}.filtro .chip{flex:1 1 40%}.form{grid-template-columns:minmax(0,1fr)}.ff{grid-template-columns:22px minmax(0,1fr)}.ff input[type=date]{grid-column:2}.mot{grid-template-columns:minmax(0,1fr) auto}.mot .barra{grid-row:2;grid-column:1/3}.cert{grid-template-columns:minmax(0,1fr) auto}.cert .small{grid-row:2}.resumoct{grid-template-columns:repeat(2,minmax(0,1fr))}.resumoct div:first-child{grid-column:1/3}.impl{grid-template-columns:40px minmax(0,1fr)}.impl button{grid-column:1/3}
+.pilha tr:first-child{display:none}.pilha tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--bd)}.pilha td{border:0;padding:0;text-align:left!important}.pilha td[data-l]::before{content:attr(data-l) ' ';color:var(--mut);font-size:13px}.pilha.p2 tr{grid-template-columns:minmax(0,1fr) auto}.pilha.p2 td:nth-child(2){grid-row:2;grid-column:1/3;color:var(--red)}.macoes .hb{flex:1}.macoes button{flex:1}}
+@media print{body{background:#fff}.duas{display:block}.duas .aten{break-inside:auto;margin-bottom:18px}.li,.dia,.impl{break-inside:avoid}.kpis{grid-template-columns:repeat(5,minmax(0,1fr))!important}.kpis.q{grid-template-columns:repeat(4,minmax(0,1fr))!important}.kpis .kp:last-child{grid-column:auto!important}.kp b{font-size:17px}#lateral,.hb,button,.toast{display:none!important}.conteudo{margin:0}.topo{position:static;border:0}main{padding:0}.box,.lic,.kp,.cc{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-projetos" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="5" rx="1.500"/><rect x="13" y="11" width="8" height="10" rx="1.500"/><rect x="3" y="14" width="8" height="7" rx="1.500"/></symbol><symbol id="i-reuniao" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-acoes" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17"/></symbol><symbol id="i-clientes" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.900.9 3 2.800 3 5.400"/></symbol><symbol id="i-impl" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.500 4L17 12H5"/></symbol><symbol id="i-cfg" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></symbol><symbol id="i-sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-lado" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17v.5"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol><symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol><symbol id="i-filtro" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.500V20l-4-2v-4.500z"/></symbol><symbol id="i-tela" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-saude" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-result" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol><symbol id="i-lic" viewBox="0 0 24 24"><path d="m13 4 7 7M10.500 6.500l7 7M15 9l-9.500 9.500a2 2 0 0 1-3-3L12 6M13 21h8"/></symbol><symbol id="i-med" viewBox="0 0 24 24"><path d="M3 15 15 3l6 6L9 21zM7 11l2 2M10 8l3 3M13 5l2 2"/></symbol><symbol id="i-tar" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></symbol></svg>
+<div id="login"><form id="fLogin"><img src="logo-branco.png" alt=""><h1>CHRISTIANA BARROS</h1><p>Advocacia e Consultoria Jurídica</p>
+  <input type="password" id="lSenha" placeholder="Senha" aria-label="Senha" autocomplete="current-password"><button type="submit">Entrar</button><div id="lErro" role="alert"></div></form></div>
+<aside id="lateral" aria-label="Menu">
+  <div class="lat-marca"><img src="logo-branco.png" alt=""><b>CHRISTIANA BARROS</b><span>Advocacia e Consultoria Jurídica</span></div>
+  <nav id="abas">
+    <button data-t="clientes" title="Visão geral" class="on"><svg class="ic" aria-hidden="true"><use href="#i-projetos"/></svg><span>Visão geral</span></button>
+    <button data-t="resultados" title="Resultados"><svg class="ic" aria-hidden="true"><use href="#i-result"/></svg><span>Resultados</span></button>
+    <div class="grp-l">Licitações</div>
+    <button data-t="licitacoes" title="Licitações"><svg class="ic" aria-hidden="true"><use href="#i-lic"/></svg><span>Licitações</span></button>
+    <button data-t="medicoes" title="Medições"><svg class="ic" aria-hidden="true"><use href="#i-med"/></svg><span>Medições</span></button>
+    <button data-t="certidoes" title="Documentos"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Documentos</span><span class="n" id="nCert"></span></button>
+    <div class="grp-l">Gestão</div>
+    <button data-t="tarefas" title="Tarefas"><svg class="ic" aria-hidden="true"><use href="#i-tar"/></svg><span>Tarefas</span><span class="n" id="nTar"></span></button>
+    <button data-t="implantacao" title="Implantação" id="abaImpl"><svg class="ic" aria-hidden="true"><use href="#i-impl"/></svg><span>Implantação</span></button>
+  </nav>
+  <div class="pe"><em id="tagModo">…</em><button id="btnRecolher" title="Recolher menu" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-lado"/></svg><span>Recolher menu</span></button></div>
+</aside>
+<div class="veu" id="veu"></div>
+<div class="conteudo">
+<header class="topo"><button id="btnMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="lateral"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <div><h1 id="topoTit">Visão geral</h1><div class="small" id="topoAt"></div></div>
+  <button class="link oculto" id="btnReset">Restaurar exemplo</button><button id="btnPdf" aria-label="Apresentar ou gerar PDF"><svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg><span>Apresentar / PDF</span></button>
+  <div class="hb"><label id="boxCli" class="oculto">Cliente <select id="selCli"></select></label></div>
+</header>
+<main>
+  <section id="t-implantacao" class="oculto">
+    <div class="impl-topo"><div><h2>Bem-vinda ao seu sistema de licitações</h2>
+      <p class="small" style="margin:6px 0 0">Siga as etapas para deixar o painel pronto. Tudo o que for cadastrado aqui já fica valendo.</p></div><div id="implAnel"></div></div>
+    <div id="implEtapas"></div><div id="implFim"></div>
+  </section>
+  <section id="t-clientes">
+    <div class="kpis" id="kpiGeral"></div>
+    <div class="duas"><div>
+      <div class="cab"><h2>Clientes</h2><button class="pri" id="btnNovoCli">+ Cliente</button></div>
+      <div class="ccards" id="ccards"></div>
+      <div class="box"><h2>Onde estamos disputando <span class="small" id="mapaRes"></span></h2>
+        <div class="mapa"><svg id="mapaSvg" role="img" aria-label="Mapa do Piauí com as licitações por município"></svg>
+          <div><div class="mleg"><span><i style="background:#3A6885"></i>Em andamento</span><span><i style="background:#1F7A4D"></i>Ganha</span><span><i style="background:#C5221F"></i>Perdida</span></div><div id="mapaLista"></div></div></div></div>
+    </div>
+    <aside class="box aten" aria-label="Precisa da sua atenção"><h2 class="fim">Precisa da sua atenção</h2><div id="atencao"></div></aside></div>
+    <div class="box"><h2>Agenda da semana <span class="small" id="semTxt"></span><span class="hb" style="margin-left:auto"><button id="semAnt" aria-label="Semana anterior"><svg class="ic" aria-hidden="true"><use href="#i-esq"/></svg></button><button id="semHoje">Hoje</button><button id="semProx" aria-label="Próxima semana"><svg class="ic" aria-hidden="true"><use href="#i-dir"/></svg></button><button class="pri" id="btnNovoComp">+ Compromisso</button></span></h2>
+      <div class="semana" id="semana"></div>
+      <p class="small" style="margin:10px 0 0">Os prazos das licitações e o vencimento dos documentos entram na agenda sozinhos.</p></div>
+  </section>
+
+  <section id="t-certidoes" class="oculto">
+    <div class="box" id="fichaCli"></div>
+    <div class="box"><h2>Checklist de habilitação <button class="pri" id="btnNovaCert">+ Documento</button></h2><div id="listaCert"></div>
+      <p class="small" style="margin:10px 0 0">Cadastre uma vez: todas as licitações deste cliente usam estes documentos. Alerta 15 dias antes do vencimento. O balanço patrimonial é anual.</p></div>
+  </section>
+
+  <section id="t-licitacoes" class="oculto">
+    <div class="filtro"><span class="hb" id="filtroLic" style="flex:1"></span><button class="pri" id="btnNovaLic">+ Licitação</button></div>
+    <div id="listaLic"></div>
+  </section>
+
+  <section id="t-medicoes" class="oculto">
+    <div id="listaMed"></div>
+  </section>
+
+  <section id="t-tarefas" class="oculto">
+    <div class="box"><h2>Pendentes <button class="pri" id="btnNovaTar">+ Tarefa</button></h2><div id="listaTar"></div></div>
+    <div class="box"><h2>Concluídas</h2><div id="listaTarOk"></div></div>
+  </section>
+
+  <section id="t-resultados" class="oculto">
+    <div id="anos"></div>
+    <div class="kpis q" id="kpis"></div>
+    <div class="res-grid">
+      <div class="box termo"><h2>Valor conquistado</h2><div class="tt"><div class="tubo"><i id="tuboFill"></i></div><div class="bulbo" id="bulbo"></div><span class="esc" style="top:0">100%</span><span class="esc" style="top:107px">50%</span></div>
+        <div class="dest" id="termoVal"></div><div class="small" id="termoMeta"></div>
+        <button class="link" id="btnMeta">Alterar meta</button></div>
+      <div>
+        <div class="box"><h2>Por que perdemos</h2><div id="motivos"></div></div>
+        <div class="box"><h2>Licitações perdidas</h2><div id="perdidas"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<!-- Modal licitação -->
+<div class="modal" id="mLic"><div class="mbox">
+  <h3 id="lTit">Licitação</h3>
+  <div class="form">
+    <input type="hidden" id="l_id">
+    <label>Cliente<select id="l_cliente"></select></label>
+    <div class="full" id="l_empresa"></div>
+    <label>Órgão<input id="l_orgao"></label>
+    <label>Número / modalidade<input id="l_numero" placeholder="Pregão eletrônico 12/2026"></label>
+    <label>Valor estimado (R$)<input type="number" id="l_valor"></label>
+    <label class="full">Objeto<input id="l_objeto"></label>
+    <label>Cidade / UF<input id="l_cidade" placeholder="Santo Antônio de Lisboa – PI"></label>
+    <label>Portal utilizado<input id="l_portal" placeholder="Portal de Compras Públicas…"></label>
+    <label>Critério de julgamento<select id="l_criterio"><option></option><option>Menor preço</option><option>Maior desconto</option><option>Técnica e preço</option><option>Melhor técnica ou conteúdo artístico</option><option>Maior lance</option><option>Maior retorno econômico</option></select></label>
+    <label>Regime de execução<select id="l_regime"><option></option><option>Empreitada por preço global</option><option>Empreitada por preço unitário</option><option>Empreitada integral</option><option>Contratação por tarefa</option><option>Contratação integrada</option><option>Contratação semi-integrada</option><option>Fornecimento e prestação de serviço associado</option></select></label>
+    <label>Garantia de proposta<select id="l_gprop"><option value="">—</option><option>Sim</option><option>Não</option></select></label>
+    <label>Garantia de proposta (%)<input type="number" step="0.1" id="l_gpropPct" placeholder="1"></label>
+    <label>Garantia de contrato<select id="l_gcont"><option value="">—</option><option>Sim</option><option>Não</option></select></label>
+    <label>Prazo de execução<input id="l_prazoExec" placeholder="120 dias"></label>
+    <label class="full">Desempate / benefícios previstos no edital
+      <span class="hb" style="gap:14px;color:var(--tx);font-size:13px">
+        <label style="flex-direction:row;gap:6px;align-items:center;color:var(--tx)"><input type="checkbox" id="l_bEq" style="width:auto"> Equidade homens e mulheres</label>
+        <label style="flex-direction:row;gap:6px;align-items:center;color:var(--tx)"><input type="checkbox" id="l_bInt" style="width:auto"> Programa de integridade</label>
+        <label style="flex-direction:row;gap:6px;align-items:center;color:var(--tx)"><input type="checkbox" id="l_bMe" style="width:auto"> Benefício ME/EPP</label>
+        <label style="flex-direction:row;gap:6px;align-items:center;color:var(--tx)"><input type="checkbox" id="l_bPont" style="width:auto"> Pontuação técnica extra</label>
+      </span></label>
+    <div class="full small" id="l_alertaBen"></div>
+    <label class="full" style="flex-direction:row;align-items:center;gap:8px;color:var(--tx)"><input type="checkbox" id="l_inv" style="width:auto"> Inversão de fases (habilitação antes de propostas e julgamento, se previsto no edital)</label>
+  </div>
+  <h3 style="margin:20px 0 8px;font-size:15px">Fases (Lei 14.133, art. 17) <span class="small">marque as concluídas e informe a data/prazo de cada uma</span></h3>
+  <div class="fasesf" id="l_fases"></div>
+  <h3 style="margin:20px 0 8px;font-size:15px">Resultado</h3>
+  <div class="form">
+    <label>Resultado<select id="l_resultado"><option value="">Em andamento</option><option>Ganhou</option><option>Perdeu</option></select></label>
+    <label id="boxValorC">Valor do contrato (R$)<input type="number" id="l_valorC"></label>
+    <label id="boxMotivo">Motivo da perda<select id="l_motivo"></select></label>
+    <label id="boxMotivoNovo" class="oculto">Novo motivo<input id="l_motivoNovo" placeholder="Descreva o motivo"></label>
+    <label class="full">Observações<textarea id="l_obs" rows="2"></textarea></label>
+  </div>
+  <div class="macoes"><span class="hb"><button class="dan" id="btnExcLic">Excluir</button><button id="btnOutroCli">+ Outro cliente nesta licitação</button></span>
+    <span class="hb"><button data-fechar>Fechar</button><button class="pri" id="btnSalvarLic">Salvar</button></span></div>
+</div></div>
+
+<!-- Modal medição -->
+<div class="modal" id="mMed"><div class="mbox">
+  <h3>Medição</h3>
+  <div class="form">
+    <input type="hidden" id="m_id"><input type="hidden" id="m_lic">
+    <label>Número<input type="number" id="m_num" min="1"></label>
+    <label>Data<input type="date" id="m_data"></label>
+    <label>Percentual executado (%)<input type="number" id="m_pct" step="0.1"></label>
+    <label>Valor (R$)<input type="number" id="m_valor"></label>
+  </div>
+  <p class="small">Dica: preencha o percentual ou o valor; o outro é calculado pelo valor do contrato.</p>
+  <div class="macoes"><button class="dan" id="btnExcMed">Excluir</button>
+    <span class="hb"><button data-fechar>Fechar</button><button class="pri" id="btnSalvarMed">Salvar</button></span></div>
+</div></div>
+
+<!-- Modal compromisso -->
+<div class="modal" id="mComp"><div class="mbox">
+  <h3>Compromisso</h3>
+  <div class="form"><input type="hidden" id="a_id">
+    <label class="full">Assunto<input id="a_assunto"></label>
+    <label>Data<input type="date" id="a_data"></label><label>Hora<input type="time" id="a_hora"></label>
+    <label>Cliente<select id="a_cliente"></select></label><label>Local ou link<input id="a_local"></label></div>
+  <div class="macoes"><button class="dan" id="btnExcComp">Excluir</button>
+    <span class="hb"><button data-fechar>Fechar</button><button class="pri" id="btnSalvarComp">Salvar</button></span></div>
+</div></div>
+
+<!-- Modal certidão -->
+<div class="modal" id="mCert"><div class="mbox">
+  <h3>Documento</h3>
+  <div class="form"><input type="hidden" id="d_id">
+    <label>Cliente<select id="d_cliente"></select></label>
+    <label>Grupo<select id="d_grupo"><option>Jurídica</option><option>Fiscal, social e trabalhista</option><option>Econômico-financeira</option><option>Técnica</option><option>Outros</option></select></label>
+    <label class="full">Documento<input id="d_nome" placeholder="Ex.: CND Federal / Balanço patrimonial 2025"></label>
+    <label>Válido até<input type="date" id="d_validade"></label>
+    <label style="flex-direction:row;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="d_semval" style="width:auto"> Não tem validade</label>
+    <label class="full" style="flex-direction:row;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="d_tem" style="width:auto"> Documento já está com o escritório</label>
+    <input type="hidden" id="d_tipo"></div>
+  <div class="macoes"><button class="dan" id="btnExcCert">Excluir</button>
+    <span class="hb"><button data-fechar>Fechar</button><button class="pri" id="btnSalvarCert">Salvar</button></span></div>
+</div></div>
+
+<!-- Modal cliente -->
+<div class="modal" id="mCli"><div class="mbox">
+  <h3>Cliente</h3>
+  <div class="form"><input type="hidden" id="c_id">
+    <label>Nome (como aparece no painel)<input id="c_nome"></label><label>Segmento<input id="c_seg"></label>
+    <label class="full">Razão social<input id="c_razao"></label>
+    <label>CNPJ<input id="c_cnpj" placeholder="00.000.000/0000-00"></label><label>Representante legal<input id="c_rep"></label>
+    <label class="full">Endereço<input id="c_end"></label>
+    <label>Contato<input id="c_contato" placeholder="Nome e cargo"></label><label>Telefone / WhatsApp<input id="c_tel"></label>
+    <label class="full">E-mail<input id="c_email" type="email"></label>
+    <label class="full">Observações<textarea id="c_obs" rows="2"></textarea></label>
+    <label class="full" style="flex-direction:row;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="c_eq" style="width:auto"> Possui ações de equidade entre homens e mulheres</label>
+    <label class="full" style="flex-direction:row;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="c_int" style="width:auto"> Possui programa de integridade</label></div>
+  <p class="small">Esses programas são critérios de desempate (art. 60 da Lei 14.133). O sistema avisa quando um edital os prevê.</p>
+  <div class="macoes"><button class="dan" id="btnExcCli">Excluir</button>
+    <span class="hb"><button data-fechar>Fechar</button><button class="pri" id="btnSalvarCli">Salvar</button></span></div>
+</div></div>
+
+<!-- Modal tarefa -->
+<div class="modal" id="mTar"><div class="mbox"><h3>Tarefa</h3>
+  <div class="form"><input type="hidden" id="t_id"><label class="full">O que precisa ser feito<input id="t_tarefa"></label><label>Responsável<input id="t_responsavel"></label><label>Prazo<input type="date" id="t_prazo"></label><label class="full">Observações<textarea id="t_obs" rows="2"></textarea></label></div>
+  <div class="macoes"><button class="dan" id="btnExcTar">Excluir</button><span class="hb"><button data-fechar>Fechar</button><button class="pri" id="btnSalvarTar">Salvar</button></span></div></div></div>
+<div class="modal" id="mDlg" role="dialog" aria-modal="true"><div class="mbox"><h3 id="dTit"></h3><div id="dCorpo"></div><div class="macoes"><button id="dNao">Cancelar</button><button class="pri" id="dSim"></button></div></div></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="pi_mapa.js"></script>
+<script>
+const FASES = ['Preparatória','Divulgação do edital','Propostas e lances','Julgamento','Habilitação','Recursal','Homologação'];
+const DICA = ['fase interna do órgão','publicação / prazo de esclarecimento e impugnação','data da sessão','análise das propostas','prazo de envio dos documentos','prazo de recurso e contrarrazões','homologação e adjudicação'];
+const MOTIVOS_BASE = ['Preço','Documentação / habilitação','Desclassificação técnica','Recurso de concorrente','Licitação cancelada / revogada'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HOJE = (() => { const d = new Date(); d.setHours(0,0,0,0); return d; })();
+const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const pd = s => { const m = String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], m[2]-1, +m[3]) : null; };
+const mais = n => { const d = new Date(HOJE); d.setDate(d.getDate() + n); return iso(d); };
+const faltam = s => { const d = pd(s); return d ? Math.round((d - HOJE) / 86400000) : null; };
+const fd = s => { const d = pd(s); return d ? d.toLocaleDateString('pt-BR') : '—'; };
+const brl = v => (+v || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
+const brlc = v => { v = +v || 0; return v >= 1e6 ? 'R$ ' + (v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2}) + ' mi' : brl(v); };
+const IC = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+let fimDlg = () => {};
+function dialogo(tit, corpo, sim, perigo) { return new Promise(ok => { $('dTit').textContent = tit; $('dCorpo').innerHTML = corpo; $('dSim').textContent = sim; $('dSim').className = perigo ? 'dan' : 'pri';
+  fimDlg = v => { $('mDlg').classList.remove('on'); fimDlg = () => {}; ok(v); }; $('dNao').onclick = () => fimDlg(false); $('dSim').onclick = () => fimDlg(true); $('mDlg').classList.add('on'); (($('dCorpo').querySelector('input,select')) || $('dNao')).focus(); }); }
+const confirmar = t => dialogo(t, '<p class="small" style="margin:0">Esta ação não pode ser desfeita.</p>', 'Excluir', true);
+function toast(m) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2500); }
+const novoId = (arr, p) => p + (Math.max(0, ...arr.map(x => +(String(x.id).match(/\d+$/) || [0])[0])) + 1);
+let DB, cliAtual = '', filtroLic = 'andamento';
+// ---------- conexão com a planilha ----------
+const API_URL = 'https://script.google.com/macros/s/AKfycbzq3sTnpzzkkJpmDKMb8obYM7yi3cwccHwd9ru4d5dgUxHu1xo7XIiZRxEI71s75e6Ncw/exec';
+let senhaApi = ''; try { senhaApi = localStorage.getItem('cb_senha') || ''; } catch {}
+let nivelApi = '', timerSalvar = null;
+const FKEYS = ['f1_preparatoria','f2_edital','f3_propostas','f4_julgamento','f5_habilitacao','f6_recursal','f7_homologacao'];
+const SN = v => v ? 'Sim' : '', ehSim = v => String(v || '').trim().toLowerCase() === 'sim';
+const numBR = v => { if (typeof v === 'number') return v; const t = String(v || '').replace(/[^\d,.-]/g, ''); return t ? +(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t) || 0 : ''; };
+async function api(op, extra) { const r = await fetch(API_URL, {method:'POST', body: JSON.stringify(Object.assign({op, senha: senhaApi}, extra || {}))}); return r.json(); }
+function paraPlanilha() {
+  const nome = id => (DB.clientes.find(c => c.id === id) || {}).nome || '';
+  return {
+    Clientes: DB.clientes.map(c => ({id:c.id, nome:c.nome, segmento:c.seg || '', email:c.email || '', programa_equidade:SN(c.eq), programa_integridade:SN(c.int), razao_social:c.razao || '', cnpj:c.cnpj || '', representante_legal:c.rep || '', endereco:c.end || '', contato:c.contato || '', telefone:c.tel || '', observacoes:c.obs || ''})),
+    Licitacoes: DB.licitacoes.map(l => { const o = {id:l.id, cliente:nome(l.cliente), orgao:l.orgao, numero:l.numero, objeto:l.objeto || '', valor:l.valor || '', inversao:SN(l.inv)};
+      FKEYS.forEach((k,i) => { const f = (l.fases || [])[i] || {}; o[k] = f.data || ''; o['f' + (i+1) + '_ok'] = SN(f.ok); });
+      return Object.assign(o, {resultado:l.resultado || '', valor_contrato:l.valorC || '', motivo:l.motivo || '', obs:l.obs || '', cidade:l.cidade || '', portal:l.portal || '', criterio:l.criterio || '', regime:l.regime || '',
+        garantia_proposta:l.gprop || '', garantia_proposta_pct:l.gpropPct || '', garantia_contrato:l.gcont || '', prazo_execucao:l.prazoExec || '', desempate_equidade:SN(l.bEq), desempate_integridade:SN(l.bInt),
+        beneficio_me_epp:SN(l.bMe), pontuacao_extra:SN(l.bPont), edital_link:l.link || '', grupo_edital:l.grupo || ''}); }),
+    Medicoes: DB.medicoes.map(m => ({id:m.id, licitacao:m.lic, numero:m.num, data:m.data || '', percentual:m.pct, valor:m.valor})),
+    Certidoes: DB.certidoes.map(d => ({id:d.id, cliente:nome(d.cliente), tipo:d.tipo || '', nome:d.nome, validade:d.validade || '', grupo:d.grupo || '', sem_validade:SN(d.semval), ja_temos:SN(d.tem)})),
+    Agenda: DB.agenda.map(a => ({id:a.id, data:a.data, hora:a.hora || '', assunto:a.assunto, cliente:nome(a.cliente), local:a.local || ''})),
+    Motivos: DB.motivos.map(m => ({motivo:m})),
+    Tarefas: (DB.tarefas || []).map(t => ({id:t.id, tarefa:t.tarefa, responsavel:t.responsavel || '', prazo:t.prazo || '', status:t.status || 'Pendente', obs:t.obs || ''})),
+    config: {meta: DB.meta || 0, meta_definida: SN(DB.metaDefinida), implantacao: DB.implOk ? 'concluida' : ''}};
+}
+function daPlanilha(d) {
+  const C = (d.Clientes || []).filter(c => c.nome).map((c,i) => ({id:c.id || 'C' + (i+1), nome:c.nome, seg:c.segmento || '', email:c.email || '', eq:ehSim(c.programa_equidade), int:ehSim(c.programa_integridade),
+    razao:c.razao_social || '', cnpj:c.cnpj || '', rep:c.representante_legal || '', end:c.endereco || '', contato:c.contato || '', tel:c.telefone || '', obs:c.observacoes || ''}));
+  const idCli = n => (C.find(c => c.nome === n || c.id === n) || {}).id || '';
+  const cfg = d.config || {};
+  return {clientes: C,
+    licitacoes: (d.Licitacoes || []).filter(l => l.id).map(l => ({id:l.id, cliente:idCli(l.cliente), orgao:l.orgao || '', numero:l.numero || '', objeto:l.objeto || '', valor:numBR(l.valor), inv:ehSim(l.inversao),
+      fases: FKEYS.map((k,i) => ({data:l[k] || '', ok:ehSim(l['f' + (i+1) + '_ok'])})), resultado:l.resultado || '', valorC:numBR(l.valor_contrato), motivo:l.motivo || '', obs:l.obs || '',
+      cidade:l.cidade || '', portal:l.portal || '', criterio:l.criterio || '', regime:l.regime || '', gprop:l.garantia_proposta || '', gpropPct:l.garantia_proposta_pct || '', gcont:l.garantia_contrato || '',
+      prazoExec:l.prazo_execucao || '', bEq:ehSim(l.desempate_equidade), bInt:ehSim(l.desempate_integridade), bMe:ehSim(l.beneficio_me_epp), bPont:ehSim(l.pontuacao_extra), link:l.edital_link || '', grupo:l.grupo_edital || ''})),
+    medicoes: (d.Medicoes || []).filter(m => m.id).map(m => ({id:m.id, lic:m.licitacao, num:+m.numero || 0, data:m.data || '', pct:+m.percentual || 0, valor:numBR(m.valor) || 0})),
+    certidoes: (d.Certidoes || []).filter(x => x.id).map(x => ({id:x.id, cliente:idCli(x.cliente), tipo:x.tipo || 'Certidão', nome:x.nome || '', validade:x.validade || '', grupo:x.grupo || 'Outros', semval:ehSim(x.sem_validade), tem:ehSim(x.ja_temos)})),
+    agenda: (d.Agenda || []).filter(a => a.id).map(a => ({id:a.id, data:a.data, hora:a.hora || '', assunto:a.assunto || '', cliente:idCli(a.cliente), local:a.local || ''})),
+    motivos: (d.Motivos || []).map(m => m.motivo).filter(Boolean),
+    tarefas: (d.Tarefas || []).filter(t => t.id && t.tarefa).map(t => ({id:t.id, tarefa:t.tarefa, responsavel:t.responsavel || '', prazo:t.prazo || '', status:t.status || 'Pendente', obs:t.obs || ''})),
+    meta: +cfg.meta || 0, metaDefinida: ehSim(cfg.meta_definida), implOk: cfg.implantacao === 'concluida'};
+}
+async function carregarApi() {
+  $('tagModo').textContent = 'Carregando…';
+  try { const j = await api('ler'); if (!j.ok) { senhaApi = ''; try { localStorage.removeItem('cb_senha'); } catch {} $('login').classList.remove('oculto'); $('lErro').textContent = 'Senha incorreta ou alterada.'; return; }
+    nivelApi = j.nivel; DB = daPlanilha(j.dados); if (!DB.motivos.length) DB.motivos = [...MOTIVOS_BASE];
+    if (!DB.clientes.find(c => c.id === cliAtual)) cliAtual = (DB.clientes[0] || {}).id || '';
+    $('login').classList.add('oculto'); $('tagModo').textContent = nivelApi === 'editar' ? 'Conectado' : 'Somente leitura'; render();
+  } catch (e) { $('tagModo').textContent = 'Sem conexão'; toast('Não foi possível carregar: ' + e.message); }
+}
+function enviarPlanilha() {
+  if (nivelApi !== 'editar') return toast('Esta senha permite só consulta: as alterações não serão salvas');
+  clearTimeout(timerSalvar); $('tagModo').textContent = 'Salvando…';
+  timerSalvar = setTimeout(async () => { try { const j = await api('salvarTudo', {dados: paraPlanilha()}); $('tagModo').textContent = j.ok ? 'Salvo' : 'Erro ao salvar'; if (!j.ok) toast(j.erro); }
+    catch (e) { $('tagModo').textContent = 'Erro ao salvar'; toast('Erro ao salvar: ' + e.message); } }, 700);
+}
+
+// ---------- exemplo ----------
+function semDia(n) { const d = new Date(HOJE); d.setDate(d.getDate() - (d.getDay() + 6) % 7 + n); return iso(d); }
+function exemplo() { return {clientes:[], licitacoes:[], medicoes:[], certidoes:[], agenda:[], tarefas:[], motivos:[...MOTIVOS_BASE], meta:0}; }
+function carregar() { DB = exemplo(); }
+function salvarDB() { if (API_URL) { render(); enviarPlanilha(); return; } try { localStorage.setItem('cb_demo5', JSON.stringify(DB)); } catch {} render(); }
+const cli = id => DB.clientes.find(c => c.id === id) || {};
+const lic = id => DB.licitacoes.find(l => l.id === id) || {};
+
+// ---------- regras ----------
+function ordemFases(l) { const o = [0,1,2,3,4,5,6]; return l.inv ? [0,1,4,2,3,5,6] : o; }
+function faseAtual(l) { if (l.resultado) return -1; const o = ordemFases(l); for (const i of o) { if (i === 0 && !l.fases[0].data) continue; /* preparatória é interna do órgão: opcional */ if (!l.fases[i].ok) return i; } return -1; }
+function proxPrazo(l) { const i = faseAtual(l); return i < 0 ? null : {fase: FASES[i], data: l.fases[i].data, dias: faltam(l.fases[i].data)}; }
+const cor = n => n === null ? 'k' : n <= 2 ? 'r' : n <= 5 ? 'y' : 'g';
+const txtDias = n => n === null ? 'sem data' : n < 0 ? pl(-n, 'dia', 'dias') + ' de atraso' : n === 0 ? 'hoje' : n === 1 ? 'amanhã' : `em ${n} dias`;
+const licsCli = () => DB.licitacoes.filter(l => !cliAtual || l.cliente === cliAtual);
+const valorC = l => +l.valorC || +l.valor || 0;
+
+// ---------- render ----------
+function renderTar() {
+  const T = (DB.tarefas || []), P = T.filter(t => t.status !== 'Concluída').sort((a,b) => (a.prazo || '9').localeCompare(b.prazo || '9')), K = T.filter(t => t.status === 'Concluída');
+  const atr = P.filter(t => t.prazo && faltam(t.prazo) < 0).length;
+  $('nTar').textContent = P.length || ''; $('nTar').classList.toggle('oculto', !P.length);
+  const item = t => { const n = t.prazo ? faltam(t.prazo) : null, ok = t.status === 'Concluída';
+    return `<div class="tar ${ok ? 'ok' : ''}" data-tar="${t.id}" role="button" tabindex="0"><input type="checkbox" data-tarok="${t.id}" ${ok ? 'checked' : ''} aria-label="Concluída">
+      <div class="tx"><b>${esc(t.tarefa)}</b><span class="small">${[t.responsavel, t.obs].filter(Boolean).map(esc).join(' · ')}</span></div>
+      <span class="st ${ok ? 'g' : n === null ? 'k' : n < 0 ? 'r' : n <= 2 ? 'y' : 'k'}">${ok ? 'feita' : t.prazo ? (n < 0 ? pl(-n, 'dia', 'dias') + ' de atraso' : n === 0 ? 'hoje' : 'até ' + fd(t.prazo)) : 'sem prazo'}</span></div>`; };
+  $('listaTar').innerHTML = P.length ? P.map(item).join('') : '<div class="vazio">Nenhuma tarefa pendente.</div>';
+  $('listaTarOk').innerHTML = K.length ? K.map(item).join('') : '<div class="vazio">Nenhuma ainda.</div>';
+}
+function semAcento(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+function cidadeDe(l) { let c = l.cidade || ''; if (!c) { const m = String(l.orgao || '').match(/(?:prefeitura|câmara|camara)(?: municipal)? de (.+)$/i); if (m) c = m[1]; else if (/-PI|UFPI|IFPI|estado|SEINFRA|SEDUC|governo/i.test(l.orgao || '')) c = 'Teresina'; }
+  return c.split(/\s[-–\/]\s?|-PI|\/PI/)[0].trim(); }
+let mapaSel = '', telaAtual = 'clientes';
+function renderMapa() {
+  if (typeof PI_MAPA === 'undefined' || !$('mapaSvg')) return;
+  const G = {}; DB.licitacoes.forEach(l => { const c = cidadeDe(l), k = semAcento(c); if (!PI_MAPA.cid[k]) return; (G[k] ||= {nome: c, L: []}).L.push(l); });
+  const K = Object.keys(G), maxV = Math.max(1, ...K.map(k => G[k].L.reduce((s,l) => s + (+l.valor || 0), 0)));
+  const cor = L => L.some(l => !l.resultado) ? '#3A6885' : L.some(l => l.resultado === 'Ganhou') ? '#1F7A4D' : '#C5221F';
+  $('mapaSvg').setAttribute('viewBox', `-6 -6 ${PI_MAPA.w + 12} ${PI_MAPA.h + 12}`);
+  $('mapaSvg').innerHTML = `<path d="${PI_MAPA.d}" fill="#E1E6EA" stroke="#fff" stroke-width=".6"/>` + K.sort((a,b) => G[b].L.length - G[a].L.length).map(k => { const [x,y] = PI_MAPA.cid[k], v = G[k].L.reduce((s,l) => s + (+l.valor || 0), 0), r = 5 + 13 * Math.sqrt(v / maxV);
+    return `<g class="pt${mapaSel === k ? ' sel' : ''}" data-cid="${k}"><circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${cor(G[k].L)}" fill-opacity=".9" stroke="#fff" stroke-width="1.5"/>${G[k].L.length > 1 ? `<text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${G[k].L.length}</text>` : ''}<title>${esc(G[k].nome)} · ${pl(G[k].L.length, 'licitação', 'licitações')} · ${brlc(v)}</title></g>`; }).join('');
+  $('mapaSvg').querySelectorAll('.pt').forEach(g => g.onclick = () => { mapaSel = mapaSel === g.dataset.cid ? '' : g.dataset.cid; renderMapa(); });
+  const tot = K.reduce((s,k) => s + G[k].L.length, 0);
+  $('mapaRes').textContent = `${pl(K.length, 'município', 'municípios')} · ${pl(tot, 'licitação', 'licitações')}`;
+  const lista = mapaSel && G[mapaSel] ? [mapaSel] : K.sort((a,b) => G[b].L.length - G[a].L.length);
+  $('mapaLista').innerHTML = (mapaSel ? `<button class="link" id="mapaTodos"><svg class="ic" aria-hidden="true"><use href="#i-esq"/></svg>Todos os municípios</button>` : '') + lista.map(k => `<div class="mcid"><b>${esc(G[k].nome)}</b><span class="small">${pl(G[k].L.length, 'licitação', 'licitações')} · ${brlc(G[k].L.reduce((s,l) => s + (+l.valor || 0), 0))}</span>
+    ${mapaSel ? G[k].L.map(l => `<div class="ml" data-lic="${l.id}"><i style="background:${cor([l])}"></i>${esc(l.numero)} · ${esc(cli(l.cliente).nome || '')}</div>`).join('') : ''}</div>`).join('') || '<div class="vazio">Nenhuma licitação com município identificado.</div>';
+  if ($('mapaTodos')) $('mapaTodos').onclick = () => { mapaSel = ''; renderMapa(); };
+}
+function render() {
+  try { renderMapa(); } catch (e) {}
+  DB.tarefas ||= []; if (typeof renderTar === 'function') renderTar();
+  $('abaImpl').classList.toggle('oculto', !!DB.implOk);
+  if ($('t-implantacao') && !$('t-implantacao').classList.contains('oculto')) renderImpl();
+  $('selCli').innerHTML = DB.clientes.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('');
+  $('selCli').value = cliAtual;
+  renderClientes(); renderAtencao(); renderAgenda(); renderLic(); renderMed(); renderCert(); renderRes();
+}
+const COMUNS = ['orgao','numero','valor','objeto','cidade','portal','criterio','regime','gprop','gpropPct','gcont','prazoExec','bEq','bInt','bMe','bPont','inv'];
+function irmas(l) { return l && l.grupo ? DB.licitacoes.filter(x => x.grupo === l.grupo && x.id !== l.id) : []; }
+const kp = (ic, l, n, sub, c = '') => `<div class="kp"><div class="l">${IC(ic)}${l}</div><b class="${c}">${n}</b><div class="s">${sub}</div></div>`;
+const medido = l => DB.medicoes.filter(m => m.lic === l.id).reduce((s,m) => s + (+m.valor || 0), 0);
+const emExec = L => L.filter(l => l.resultado === 'Ganhou' && (!valorC(l) || medido(l) < valorC(l))).length;
+function renderClientes() {
+  const A = DB.licitacoes.filter(l => !l.resultado), G = DB.licitacoes.filter(l => l.resultado === 'Ganhou'), dp = DB.certidoes.filter(d => docSt(d).c !== 'g').length;
+  const s7 = new Set(A.filter(l => { const p = proxPrazo(l); return p && p.dias !== null && p.dias <= 7; }).map(l => l.grupo || l.id)).size;
+  $('kpiGeral').innerHTML = kp('clientes', 'Clientes', DB.clientes.length, 'no escritório') + kp('lic', 'Em andamento', A.length, 'soma de ' + brlc(A.reduce((s,l) => s + (+l.valor || 0), 0)))
+    + kp('reuniao', 'Prazos próximos', s7, 'atrasados ou em até 7 dias', s7 ? 'vm' : '') + kp('ok', 'Valor contratado', brlc(G.reduce((s,l) => s + valorC(l), 0)), pl(emExec(G), 'contrato em execução', 'contratos em execução')) + kp('doc', 'Documentos', dp, 'para renovar ou completar', dp ? 'am' : '');
+  $('ccards').innerHTML = DB.clientes.map(c => { const L = DB.licitacoes.filter(l => l.cliente === c.id), and = L.filter(l => !l.resultado), G = L.filter(l => l.resultado === 'Ganhou'), P = L.filter(l => l.resultado === 'Perdeu');
+    const pz = and.map(l => ({l, p: proxPrazo(l)})).filter(x => x.p && x.p.data).sort((a,b) => a.p.dias - b.p.dias)[0], rd = resumoDocs(c.id);
+    return `<div class="cc" data-cli="${c.id}" role="button" tabindex="0"><div class="tp"><div><h3>${esc(c.nome)}</h3><div class="small">${esc(c.seg || '')}</div></div><button class="link" data-editcli="${c.id}">Editar</button></div>
+      <div class="tri"><div><b>${and.length}</b><span>em disputa</span></div><div><b class="${G.length ? 'vd' : ''}">${G.length}</b><span>${G.length === 1 ? 'ganha' : 'ganhas'}</span></div><div><b class="${P.length ? 'vm' : ''}">${P.length}</b><span>${P.length === 1 ? 'perdida' : 'perdidas'}</span></div></div>
+      <div class="ln"><span>Valor contratado</span><b>${brlc(G.reduce((s,l) => s + valorC(l), 0))}</b></div><div class="ln"><span>Contratos em execução</span><b>${emExec(L)}</b></div>
+      <div><div class="ln" style="margin-bottom:5px"><span>Documentos em dia</span><b>${rd.total ? rd.ok + ' de ' + rd.total : '—'}</b></div><div class="barra ${rd.pend.length ? '' : 'v'}"><i style="width:${rd.total ? rd.ok / rd.total * 100 : 0}%"></i></div></div>
+      ${pz ? `<div class="small">Próximo prazo: <b class="${pz.p.dias <= 2 ? 'vm' : ''}">${esc(pz.p.fase)}, ${txtDias(pz.p.dias)}</b><br>${esc(pz.l.orgao)}</div>` : ''}
+      <div class="rod"><span>Ver licitações</span>${IC('dir')}</div></div>`; }).join('') || '<div class="vz">Nenhum cliente ainda. Comece por “+ Cliente”.</div>';
+}
+function renderAtencao() {
+  const bl = (t, L, f, v) => `<h3>${t}<span>${L.length}</span></h3>` + (L.slice(0, 5).map(f).join('') || `<div class="vazio">${v}</div>`) + (L.length > 5 ? `<div class="small" style="padding-top:6px">e mais ${L.length - 5}</div>` : '');
+  const vistos = new Set(), PZ = DB.licitacoes.filter(l => !l.resultado).map(l => ({l, p: proxPrazo(l)})).filter(x => x.p && x.p.dias !== null && x.p.dias <= 7).sort((a,b) => a.p.dias - b.p.dias).filter(x => { const k = x.l.grupo || x.l.id; return vistos.has(k) ? false : vistos.add(k); });
+  const SD = DB.licitacoes.filter(l => !l.resultado && faseAtual(l) >= 0 && !proxPrazo(l).data);
+  const DC = DB.certidoes.map(d => ({d, s: docSt(d)})).filter(x => x.s.c !== 'g').sort((a,b) => (a.s.n ?? 99) - (b.s.n ?? 99)), TR = DB.tarefas.filter(t => t.status !== 'Concluída' && t.prazo && faltam(t.prazo) <= 2).sort((a,b) => a.prazo.localeCompare(b.prazo));
+  $('atencao').innerHTML = bl('Prazos em até 7 dias', PZ, x => `<div class="li" data-lic="${x.l.id}" role="button" tabindex="0">${esc(FASES[faseAtual(x.l)])} · ${esc(x.l.orgao)}<span class="small"><b class="${x.p.dias <= 2 ? 'vm' : ''}">${txtDias(x.p.dias)}</b> · ${[x.l, ...irmas(x.l)].map(y => esc(cli(y.cliente).nome || '')).join(' + ')}</span></div>`, 'Nenhum prazo nos próximos 7 dias.')
+    + (SD.length ? bl('Fase atual sem data', SD, l => `<div class="li" data-lic="${l.id}" role="button" tabindex="0">${esc(l.orgao)}<span class="small">${esc(l.numero)}</span></div>`, '') : '')
+    + bl('Documentos', DC, x => `<div class="li" data-cert="${x.d.id}" role="button" tabindex="0">${esc(x.d.nome)}<span class="small"><b class="${x.s.c === 'r' ? 'vm' : 'am'}">${x.s.t}</b> · ${esc(cli(x.d.cliente).nome || '')}</span></div>`, 'Todos em dia.')
+    + bl('Tarefas vencendo', TR, t => `<div class="li" data-tar="${t.id}" role="button" tabindex="0">${esc(t.tarefa)}<span class="small">${esc(t.responsavel || '')} · até ${fd(t.prazo)}</span></div>`, 'Nenhuma tarefa vencendo.');
+}
+function renderLic() {
+  const L = licsCli();
+  const grupos = {andamento: L.filter(l => !l.resultado), ganhas: L.filter(l => l.resultado === 'Ganhou'), perdidas: L.filter(l => l.resultado === 'Perdeu'), todas: L};
+  $('filtroLic').innerHTML = [['andamento','Em andamento'],['ganhas','Ganhas'],['perdidas','Perdidas'],['todas','Todas']].map(([k,t]) => `<button class="chip ${filtroLic === k ? 'on' : ''}" data-filtro="${k}" aria-pressed="${filtroLic === k}">${t} (${grupos[k].length})</button>`).join('');
+  const lista = grupos[filtroLic].slice().sort((a,b) => { const pa = proxPrazo(a), pb = proxPrazo(b); return (pa ? pa.dias ?? 999 : 9999) - (pb ? pb.dias ?? 999 : 9999); });
+  $('listaLic').innerHTML = lista.length ? lista.map(l => { const at = faseAtual(l), p = proxPrazo(l), o = ordemFases(l);
+    return `<div class="lic" data-lic="${l.id}" role="button" tabindex="0"><div class="top"><div><h3>${esc(l.numero)}<small>${esc(l.orgao)}</small></h3>
+        <div class="inf"><div>${esc(l.objeto)}</div>
+        ${irmas(l).length ? `<div><span class="selo">Mesmo edital: ${[l, ...irmas(l)].map(x => esc(cli(x.cliente).nome || '')).join(' + ')}</span></div>` : ''}
+        <div class="small">${[l.cidade, l.criterio, l.regime, l.gprop === 'Sim' ? 'garantia de proposta' + (l.gpropPct ? ' ' + l.gpropPct + '%' : '') : '', l.gcont === 'Sim' ? 'garantia de contrato' : '', l.inv ? 'inversão de fases' : ''].filter(Boolean).map(esc).join(' · ')}</div>
+        ${alertaDocs(l)}${vantagem(l).map(v => `<div class="small ${v[0] === '✓' ? 'vd' : 'am'}">${IC(v[0] === '✓' ? 'ok' : 'alerta')} ${esc(v.slice(2))}</div>`).join('')}</div></div>
+      <div class="dir"><b>${brl(l.resultado === 'Ganhou' ? valorC(l) : l.valor)}</b>${l.resultado ? `<span class="res ${l.resultado === 'Ganhou' ? 'g' : 'r'}">${l.resultado}${l.motivo ? ' · ' + esc(l.motivo) : ''}</span>` : p ? `<span class="cd ${cor(p.dias)}">${p.data ? esc(p.fase) + ': ' + txtDias(p.dias) : esc(p.fase) + ' sem data'}</span>${p.data ? `<span class="small">${fd(p.data)}</span>` : ''}` : ''}</div></div>
+      <div class="fases">${o.map(i => `<div class="fs ${l.fases[i].ok ? 'ok' : i === at ? 'at' : (i === 0 && !l.fases[0].data ? 'na' : '')}" title="${FASES[i]}"><i></i><span>${FASES[i]}</span></div>`).join('')}</div>${at >= 0 ? `<div class="fcel">Fase ${o.indexOf(at) + 1} de 7: ${FASES[at]}</div>` : ''}</div>`; }).join('')
+    : '<div class="vz">Nenhuma licitação nesta situação.</div>';
+}
+function renderMed() {
+  const C = licsCli().filter(l => l.resultado === 'Ganhou');
+  $('listaMed').innerHTML = C.map(l => { const M = DB.medicoes.filter(m => m.lic === l.id).sort((a,b) => a.num - b.num);
+    const vc = valorC(l), med = M.reduce((s,m) => s + (+m.valor || 0), 0), pct = vc ? med / vc : 0;
+    return `<div class="box ct"><h2><span>${esc(l.numero)} · ${esc(l.orgao)}<br><span class="small">${esc(l.objeto)}</span></span><button class="pri" data-novamed="${l.id}">+ Medição</button></h2>
+      <div class="resumoct"><div><span>Valor do contrato</span><b>${brl(vc)}</b></div><div><span>Medido (${Math.round(pct*100)}%)</span><b>${brl(med)}</b></div><div><span>Saldo</span><b>${brl(vc - med)}</b></div></div>
+      <div class="barra ${pct >= 1 ? 'v' : ''}"><i style="width:${Math.min(100, pct*100)}%"></i></div>
+      ${M.length ? `<table class="pilha"><tr><th>Medição</th><th>Data</th><th class="n">Executado</th><th class="n">Valor</th><th class="n">Saldo após</th></tr>${(() => { let ac = 0; return M.map(m => { ac += +m.valor || 0;
+        return `<tr class="cl" data-med="${m.id}"><td>Medição ${m.num}</td><td>${fd(m.data)}</td><td class="n" data-l="Executado">${(+m.pct||0).toLocaleString('pt-BR')}%</td><td class="n">${brl(m.valor)}</td><td class="n" data-l="Saldo">${brl(vc - ac)}</td></tr>`; }).join(''); })()}</table>`
+        : '<div class="vazio">Nenhuma medição registrada.</div>'}</div>`; }).join('') || '<div class="vz">Nenhum contrato ganho para este cliente ainda.</div>';
+}
+let anoRes = String(Math.max(2026, new Date().getFullYear()));
+function anoLic(l) { const f = l.fases || []; const d = (f[2] && f[2].data) || (f[1] && f[1].data) || (f.find(x => x && x.data) || {}).data || ''; return d.slice(0,4); }
+function renderRes() {
+  const anos = [...new Set(['2026','2027', ...licsCli().map(anoLic).filter(a => a >= '2026')])].sort();
+  $('anos').innerHTML = anos.map(a => `<button class="chip${a === anoRes ? ' on' : ''}" data-ano="${a}">${a}</button>`).join('');
+  $('anos').querySelectorAll('button').forEach(b => b.onclick = () => { anoRes = b.dataset.ano; renderRes(); });
+  const L = licsCli().filter(l => anoLic(l) === anoRes), fin = L.filter(l => l.resultado), g = L.filter(l => l.resultado === 'Ganhou'), p = L.filter(l => l.resultado === 'Perdeu');
+  const vg = g.reduce((s,l) => s + valorC(l), 0), vp = p.reduce((s,l) => s + (+l.valor||0), 0);
+  $('kpis').innerHTML = kp('lic', 'Participou', L.length, `${L.length - fin.length} em andamento`) + kp('ok', 'Ganhou', g.length, brlc(vg), 'vd') + kp('x', 'Perdeu', p.length, brlc(vp), 'vm')
+    + kp('result', 'Taxa de sucesso', (fin.length ? Math.round(g.length / fin.length * 100) : 0) + '%', 'das licitações encerradas');
+  const pct = DB.meta ? Math.min(1, vg / DB.meta) : 0;
+  $('tuboFill').style.height = (pct * 100) + '%'; $('bulbo').textContent = Math.round(pct * 100) + '%';
+  $('termoVal').textContent = brl(vg); $('termoMeta').textContent = DB.meta ? 'de uma meta de ' + brl(DB.meta) + ' em ' + anoRes : 'Meta ainda não definida';
+  const mot = {}; p.forEach(l => { const k = l.motivo || 'Não informado'; (mot[k] ||= {n:0, v:0}); mot[k].n++; mot[k].v += +l.valor || 0; });
+  const mx = Math.max(1, ...Object.values(mot).map(m => m.v));
+  $('motivos').innerHTML = Object.keys(mot).length ? Object.entries(mot).sort((a,b) => b[1].v - a[1].v).map(([k,m]) =>
+    `<div class="mot"><span><b>${esc(k)}</b> <span class="small">· ${m.n}</span></span><div class="barra r"><i style="width:${m.v/mx*100}%"></i></div><span style="text-align:right">${brlc(m.v)}</span></div>`).join('') : '<div class="vazio">Nenhuma licitação perdida neste ano.</div>';
+  $('perdidas').innerHTML = p.length ? `<table class="pilha p2"><tr><th>Licitação</th><th>Motivo</th><th class="n">Valor</th></tr>${p.map(l => `<tr class="cl" data-lic="${l.id}"><td>${esc(l.numero)}<br><span class="small">${esc(l.orgao)}</span></td><td>${esc(l.motivo || '—')}${l.obs ? `<br><span class="small">${esc(l.obs)}</span>` : ''}</td><td class="n">${brl(l.valor)}</td></tr>`).join('')}</table>` : '<div class="vazio">Nenhuma neste ano.</div>';
+}
+
+// ---------- agenda ----------
+let semOff = 0;
+const DIAS = ['dom','seg','ter','qua','qui','sex','sáb'];
+function renderAgenda() {
+  const ini = new Date(HOJE); ini.setDate(ini.getDate() - (ini.getDay() + 6) % 7 + semOff * 7);
+  const dias = [...Array(7)].map((_, i) => { const d = new Date(ini); d.setDate(d.getDate() + i); return iso(d); });
+  const itens = d => {
+    const comp = DB.agenda.filter(a => a.data === d).sort((a,b) => String(a.hora).localeCompare(String(b.hora)))
+      .map(a => `<div class="ev" data-comp="${a.id}" role="button" tabindex="0"><span class="tg c">${esc(a.hora || 'Compromisso')}</span><b>${esc(a.assunto)}</b>${esc(a.local || '')}</div>`);
+    const grp = {}; DB.licitacoes.filter(l => !l.resultado).flatMap(l => l.fases.map((f,i) => ({l, f, i}))).filter(x => !x.f.ok && x.f.data === d)
+      .forEach(x => { const k = (x.l.grupo || x.l.id) + '|' + x.i; (grp[k] ||= []).push(x); });
+    const pzs = Object.values(grp).map(xs => `<div class="ev" data-lic="${xs[0].l.id}" role="button" tabindex="0"><span class="tg">Prazo da licitação</span><b>${esc(FASES[xs[0].i])}</b>${esc(xs[0].l.orgao)} · ${xs.map(x => esc(cli(x.l.cliente).nome || '')).join(' + ')}</div>`);
+    const cts = DB.certidoes.filter(c => c.validade === d).map(c => `<div class="ev" data-cert="${c.id}" role="button" tabindex="0"><span class="tg">Documento vence</span><b>${esc(c.nome)}</b>${esc(cli(c.cliente).nome || '')}</div>`);
+    return [...pzs, ...cts, ...comp];
+  };
+  const fds = itens(dias[5]).length || itens(dias[6]).length, vis = fds ? dias : dias.slice(0,5);
+  $('semana').style.gridTemplateColumns = window.innerWidth > 860 ? `repeat(${vis.length},minmax(0,1fr))` : '';
+  $('semTxt').textContent = semOff === 0 ? 'Esta semana' : `Semana de ${fd(dias[0]).slice(0,5)} a ${fd(vis[vis.length-1]).slice(0,5)}`;
+  $('semana').innerHTML = vis.map(d => { const dt = pd(d), hoje = d === iso(HOJE), L = itens(d);
+    return `<div class="dia ${hoje ? 'hoje' : ''}"><h4>${DIAS[dt.getDay()]} ${dt.getDate()}/${dt.getMonth()+1}${hoje ? ' · hoje' : ''}</h4>${L.join('') || '<span class="small">livre</span>'}</div>`; }).join('');
+}
+function abrirComp(id) { const a = DB.agenda.find(x => x.id === id) || {data: iso(HOJE), cliente: cliAtual};
+  $('a_cliente').innerHTML = '<option value="">—</option>' + DB.clientes.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('');
+  ['id','assunto','data','hora','cliente','local'].forEach(k => $('a_' + k).value = a[k] || '');
+  $('btnExcComp').style.display = id ? '' : 'none'; $('mComp').classList.add('on'); }
+$('btnSalvarComp').onclick = () => { const r = {}; ['id','assunto','data','hora','cliente','local'].forEach(k => r[k] = $('a_' + k).value.trim());
+  if (!r.assunto || !r.data) return toast('Preencha assunto e data');
+  if (!r.id) { r.id = novoId(DB.agenda, 'G'); DB.agenda.push(r); } else Object.assign(DB.agenda.find(x => x.id === r.id), r);
+  fechar(); salvarDB(); toast('Compromisso salvo'); };
+$('btnExcComp').onclick = async () => { if (!await confirmar('Excluir este compromisso?')) return; DB.agenda = DB.agenda.filter(x => x.id !== $('a_id').value); fechar(); salvarDB(); };
+$('btnNovoComp').onclick = () => abrirComp('');
+$('semAnt').onclick = () => { semOff--; renderAgenda(); }; $('semProx').onclick = () => { semOff++; renderAgenda(); }; $('semHoje').onclick = () => { semOff = 0; renderAgenda(); };
+
+// ---------- certidões ----------
+const CAMPOS_CLI = ['razao','cnpj','rep','end','contato','tel','email','obs'];
+const GRUPOS = ['Jurídica','Fiscal, social e trabalhista','Econômico-financeira','Técnica','Outros'];
+const CHECKLIST = [['Jurídica','Contrato social e alterações',0],['Jurídica','Documentos do representante legal',0],
+  ['Fiscal, social e trabalhista','Cartão CNPJ',0],['Fiscal, social e trabalhista','CND Federal (Receita/PGFN)',1],['Fiscal, social e trabalhista','CND Estadual',1],
+  ['Fiscal, social e trabalhista','CND Municipal',1],['Fiscal, social e trabalhista','CRF — FGTS',1],['Fiscal, social e trabalhista','CNDT — Débitos trabalhistas',1],
+  ['Econômico-financeira','Balanço patrimonial',1],['Econômico-financeira','Certidão de falência e recuperação judicial',1],
+  ['Técnica','Registro no conselho (CREA/CAU)',1],['Técnica','Atestados de capacidade técnica',0]];
+function criarChecklist(cid) { CHECKLIST.forEach(([g,n,v]) => DB.certidoes.push({id: novoId(DB.certidoes, 'D'), cliente: cid, grupo: g, nome: n, tipo: n.startsWith('Balanço') ? 'Balanço patrimonial' : 'Certidão', semval: !v, tem: false, validade: ''})); }
+// situação de um documento numa data de referência (hoje ou a data da sessão)
+function docSt(d, ref) {
+  if (d.semval) return d.tem ? {c:'g', t:'ok'} : {c:'r', t:'falta'};
+  if (!d.validade) return {c:'r', t:'falta'};
+  const n = Math.round((pd(d.validade) - (ref ? pd(ref) : HOJE)) / 86400000);
+  if (n < 0) return {c:'r', t: ref ? 'vence antes' : 'vencido', n};
+  if (n <= 15) return {c:'y', t: n === 0 ? 'vence hoje' : `vence em ${pl(n, 'dia', 'dias')}`, n};
+  return {c:'g', t:'válido', n};
+}
+function docsCli(cid) { return DB.certidoes.filter(d => d.cliente === cid); }
+function resumoDocs(cid, ref) { const D = docsCli(cid), ok = D.filter(d => docSt(d, ref).c === 'g').length; return {total: D.length, ok, pend: D.filter(d => docSt(d, ref).c !== 'g')}; }
+function dataSessao(l) { return (l.fases && l.fases[2] && l.fases[2].data) || ''; }
+function painelEmpresa(l) {
+  const c = cli(l.cliente); if (!c.id) return '';
+  const ref = dataSessao(l), D = docsCli(c.id);
+  const linhas = D.map(d => { const st = docSt(d, ref && ref >= iso(HOJE) ? ref : ''); return `<div class="dl"><span>${esc(d.nome)}</span><span class="small">${d.semval ? '' : d.validade ? 'até ' + fd(d.validade) : ''}</span><span class="st ${st.c}">${st.t}</span></div>`; }).join('');
+  return `<div class="emp"><b>${esc(c.razao || c.nome)}</b>${c.cnpj ? ' · CNPJ ' + esc(c.cnpj) : ''}<br><span class="small">${[c.rep && 'Representante: ' + c.rep, c.end].filter(Boolean).map(esc).join(' · ')}</span>
+    <div class="small" style="margin:6px 0">${ref && ref >= iso(HOJE) ? 'Situação dos documentos na data da sessão (' + fd(ref) + ')' : 'Situação dos documentos hoje'}</div>${linhas || '<div class="small">Nenhum documento cadastrado para este cliente.</div>'}</div>`;
+}
+function alertaDocs(l) { const ref = dataSessao(l); if (l.resultado || !ref || ref < iso(HOJE)) return '';
+  const r = resumoDocs(l.cliente, ref); if (!r.total) return '';
+  return r.pend.length ? `<div class="small" style="color:var(--red)">${IC('alerta')} ${pl(r.pend.length, 'documento', 'documentos')} com pendência para a sessão de ${fd(ref)}: ${r.pend.slice(0,3).map(d => esc(d.nome)).join(', ')}${r.pend.length > 3 ? '…' : ''}</div>`
+    : `<div class="small" style="color:var(--grn)">${IC('ok')} Documentos em dia para a sessão de ${fd(ref)}</div>`; }
+function renderCert() {
+  const C = DB.certidoes.filter(d => !cliAtual || d.cliente === cliAtual);
+  const alerta = DB.certidoes.filter(d => docSt(d).c !== 'g').length;
+  $('nCert').textContent = alerta || ''; $('nCert').classList.toggle('oculto', !alerta);
+  const c = cli(cliAtual);
+  $('fichaCli').innerHTML = c.id ? `<h2>Cadastro da empresa <button data-editcli="${c.id}">Editar cadastro</button></h2>
+    <div class="ficha">${[['Razão social', c.razao], ['CNPJ', c.cnpj], ['Representante legal', c.rep], ['Endereço', c.end], ['Contato', c.contato], ['Telefone', c.tel], ['E-mail', c.email]]
+      .map(([k,v]) => `<div><span class="small">${k}</span><b>${esc(v || '—')}</b></div>`).join('')}</div>` : '';
+  $('listaCert').innerHTML = C.length ? GRUPOS.filter(g => C.some(d => (d.grupo || 'Outros') === g)).map(g => `<div class="grp">${g}<span class="small">${C.filter(d => (d.grupo || 'Outros') === g && docSt(d).c === 'g').length} de ${C.filter(d => (d.grupo || 'Outros') === g).length} em dia</span></div>` +
+    C.filter(d => (d.grupo || 'Outros') === g).map(d => { const st = docSt(d);
+      return `<div class="cert" data-cert="${d.id}" role="button" tabindex="0"><span><b>${esc(d.nome)}</b>${d.tipo === 'Balanço patrimonial' ? '<span class="tipo">anual</span>' : ''}</span>
+      <span class="small">${d.semval ? 'sem validade' : d.validade ? 'até ' + fd(d.validade) : 'informar validade'}</span><span class="st ${st.c}">${st.t}</span></div>`; }).join('')).join('')
+    : '<div class="vazio">Nenhum documento cadastrado.</div>';
+}
+function abrirCert(id) { const d = DB.certidoes.find(x => x.id === id) || {cliente: cliAtual, tipo:'Certidão', grupo:'Outros'};
+  $('d_cliente').innerHTML = DB.clientes.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('');
+  ['id','cliente','tipo','nome','validade'].forEach(k => $('d_' + k).value = d[k] || ''); $('d_grupo').value = d.grupo || 'Outros'; $('d_semval').checked = !!d.semval; $('d_tem').checked = !!d.tem;
+  $('btnExcCert').style.display = id ? '' : 'none'; $('mCert').classList.add('on'); }
+$('btnSalvarCert').onclick = () => { const r = {}; ['id','cliente','tipo','nome','validade','grupo'].forEach(k => r[k] = $('d_' + k).value.trim()); r.semval = $('d_semval').checked; r.tem = $('d_tem').checked || !!r.validade;
+  if (!r.tipo) r.tipo = /balan/i.test(r.nome) ? 'Balanço patrimonial' : 'Certidão';
+  if (!r.nome) return toast('Preencha o nome do documento');
+  if (!r.id) { r.id = novoId(DB.certidoes, 'D'); DB.certidoes.push(r); } else Object.assign(DB.certidoes.find(x => x.id === r.id), r);
+  fechar(); salvarDB(); toast('Documento salvo'); };
+$('btnExcCert').onclick = async () => { if (!await confirmar('Excluir este documento?')) return; DB.certidoes = DB.certidoes.filter(x => x.id !== $('d_id').value); fechar(); salvarDB(); };
+$('btnNovaCert').onclick = () => abrirCert('');
+
+// ---------- modais ----------
+const fechar = () => document.querySelectorAll('.modal').forEach(m => m.classList.remove('on'));
+function opcMotivos(sel) { $('l_motivo').innerHTML = '<option value="">—</option>' + DB.motivos.map(m => `<option>${esc(m)}</option>`).join('') + '<option value="__novo">+ Outro motivo…</option>'; $('l_motivo').value = sel || ''; }
+function ajustaRes() { const r = $('l_resultado').value; $('boxValorC').classList.toggle('oculto', r !== 'Ganhou'); $('boxMotivo').classList.toggle('oculto', r !== 'Perdeu');
+  $('boxMotivoNovo').classList.toggle('oculto', !(r === 'Perdeu' && $('l_motivo').value === '__novo')); }
+function abrirLic(id) {
+  const l = lic(id), novo = !l.id;
+  $('l_cliente').innerHTML = DB.clientes.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('');
+  $('l_id').value = l.id || ''; $('l_cliente').value = l.cliente || cliAtual;
+  ['orgao','numero','valor','objeto','obs'].forEach(k => $('l_' + k).value = l[k] || ''); $('l_valorC').value = l.valorC || '';
+  ['cidade','portal','criterio','regime','gprop','gpropPct','gcont','prazoExec'].forEach(k => $('l_' + k).value = l[k] || '');
+  ['bEq','bInt','bMe','bPont'].forEach(k => $('l_' + k).checked = !!l[k]); alertaBen(); $('l_empresa').innerHTML = painelEmpresa(l);
+  $('l_inv').checked = !!l.inv; $('l_resultado').value = l.resultado || ''; opcMotivos(l.motivo); $('l_motivoNovo').value = '';
+  const fs = l.fases || FASES.map(() => ({data:'', ok:false})), at = novo ? 1 : faseAtual(l);
+  $('l_fases').innerHTML = FASES.map((f,i) => `<div class="ff ${i === at ? 'at' : ''}"><input type="checkbox" id="fok${i}" ${fs[i].ok ? 'checked' : ''} aria-label="Concluída">
+    <span><b>${i+1}. ${f}</b><br><span class="small">${DICA[i]}</span></span><input type="date" id="fdt${i}" value="${fs[i].data || ''}" aria-label="Data"></div>`).join('');
+  $('lTit').textContent = novo ? 'Nova licitação' : l.numero + ' · ' + l.orgao; $('btnExcLic').style.display = novo ? 'none' : '';
+  ajustaRes(); $('mLic').classList.add('on');
+}
+function vantagem(l) { const c = cli(l.cliente), m = [];
+  if (l.bEq) m.push(c.eq ? '✓ Cliente tem ações de equidade (vantagem no desempate)' : '⚠ Edital prevê equidade no desempate e o cliente não tem');
+  if (l.bInt) m.push(c.int ? '✓ Cliente tem programa de integridade (vantagem no desempate)' : '⚠ Edital prevê programa de integridade e o cliente não tem');
+  return m; }
+function alertaBen() { const l = {cliente: $('l_cliente').value, bEq: $('l_bEq').checked, bInt: $('l_bInt').checked}; $('l_alertaBen').innerHTML = vantagem(l).map(v => `<span class="${v[0] === '✓' ? 'vd' : 'am'}">${esc(v.slice(2))}</span>`).join('<br>'); }
+['l_bEq','l_bInt','l_cliente'].forEach(id => $(id).addEventListener('change', alertaBen));
+$('l_resultado').onchange = ajustaRes; $('l_motivo').onchange = ajustaRes;
+$('btnSalvarLic').onclick = () => {
+  const r = {id: $('l_id').value, cliente: $('l_cliente').value, inv: $('l_inv').checked, resultado: $('l_resultado').value, valorC: $('l_valorC').value};
+  ['orgao','numero','valor','objeto','obs'].forEach(k => r[k] = $('l_' + k).value.trim());
+  ['cidade','portal','criterio','regime','gprop','gpropPct','gcont','prazoExec'].forEach(k => r[k] = $('l_' + k).value.trim()); ['bEq','bInt','bMe','bPont'].forEach(k => r[k] = $('l_' + k).checked);
+  if (!r.orgao || !r.numero) return toast('Preencha órgão e número');
+  r.fases = FASES.map((_,i) => ({ok: $('fok' + i).checked, data: $('fdt' + i).value}));
+  let m = $('l_motivo').value;
+  if (r.resultado === 'Perdeu' && m === '__novo') { m = $('l_motivoNovo').value.trim(); if (!m) return toast('Descreva o novo motivo'); if (!DB.motivos.includes(m)) DB.motivos.push(m); }
+  r.motivo = r.resultado === 'Perdeu' ? m : '';
+  if (!r.id) { r.id = novoId(DB.licitacoes, 'L'); DB.licitacoes.push(r); } else Object.assign(DB.licitacoes.find(x => x.id === r.id), r);
+  const atual = DB.licitacoes.find(x => x.id === r.id);
+  irmas(atual).forEach(o => { COMUNS.forEach(k => o[k] = atual[k]); o.fases = o.fases.map((f,i) => ({ok: f.ok, data: atual.fases[i].data})); });
+  fechar(); salvarDB(); toast('Licitação salva');
+};
+$('btnOutroCli').onclick = async () => {
+  const l = DB.licitacoes.find(x => x.id === $('l_id').value); if (!l) return toast('Salve a licitação primeiro');
+  const ja = [l, ...irmas(l)].map(x => x.cliente), livres = DB.clientes.filter(c => !ja.includes(c.id));
+  if (!livres.length) return toast('Cadastre outro cliente primeiro');
+  let c = livres[0];
+  if (livres.length > 1) { if (!await dialogo('Incluir qual cliente?', `<label>Cliente<select id="dCli">${livres.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select></label>`, 'Incluir')) return; c = livres.find(x => x.id === $('dCli').value); }
+  l.grupo ||= 'G' + Date.now().toString(36);
+  const nova = Object.assign(JSON.parse(JSON.stringify(l)), {id: novoId(DB.licitacoes, 'L'), cliente: c.id, resultado: '', motivo: '', valorC: '', obs: ''});
+  nova.fases = nova.fases.map((f,i) => ({data: f.data, ok: i < 3 ? f.ok : false}));
+  DB.licitacoes.push(nova); salvarDB(); toast(c.nome + ' incluída nesta licitação'); abrirLic(nova.id);
+};
+$('btnExcLic').onclick = async () => { const id = $('l_id').value; if (!await confirmar('Excluir esta licitação?')) return;
+  DB.licitacoes = DB.licitacoes.filter(l => l.id !== id); DB.medicoes = DB.medicoes.filter(m => m.lic !== id); fechar(); salvarDB(); };
+
+function abrirMed(id, licId) {
+  const m = DB.medicoes.find(x => x.id === id) || {lic: licId, num: DB.medicoes.filter(x => x.lic === licId).length + 1, data: iso(HOJE)};
+  ['id','lic','num','data','pct','valor'].forEach(k => $('m_' + k).value = m[k] ?? '');
+  $('btnExcMed').style.display = id ? '' : 'none'; $('mMed').classList.add('on');
+}
+$('m_pct').oninput = () => { const vc = valorC(lic($('m_lic').value)); if (vc && $('m_pct').value !== '') $('m_valor').value = Math.round(vc * $('m_pct').value / 100); };
+$('m_valor').oninput = () => { const vc = valorC(lic($('m_lic').value)); if (vc && $('m_valor').value !== '') $('m_pct').value = Math.round($('m_valor').value / vc * 1000) / 10; };
+$('btnSalvarMed').onclick = () => { const r = {}; ['id','lic','num','data','pct','valor'].forEach(k => r[k] = $('m_' + k).value);
+  if (!r.valor) return toast('Informe o valor ou o percentual');
+  r.num = +r.num; r.pct = +r.pct; r.valor = +r.valor;
+  if (!r.id) { r.id = novoId(DB.medicoes, 'M'); DB.medicoes.push(r); } else Object.assign(DB.medicoes.find(x => x.id === r.id), r);
+  fechar(); salvarDB(); toast('Medição salva'); };
+$('btnExcMed').onclick = async () => { if (!await confirmar('Excluir esta medição?')) return; DB.medicoes = DB.medicoes.filter(x => x.id !== $('m_id').value); fechar(); salvarDB(); };
+
+function abrirCli(id) { const c = cli(id); $('c_id').value = c.id || ''; CAMPOS_CLI.forEach(k => $('c_' + k).value = c[k] || ''); $('c_nome').value = c.nome || ''; $('c_seg').value = c.seg || ''; $('c_eq').checked = !!c.eq; $('c_int').checked = !!c.int;
+  $('btnExcCli').style.display = c.id ? '' : 'none'; $('mCli').classList.add('on'); }
+$('btnSalvarCli').onclick = () => { const r = {id: $('c_id').value, nome: $('c_nome').value.trim(), seg: $('c_seg').value.trim(), eq: $('c_eq').checked, int: $('c_int').checked}; CAMPOS_CLI.forEach(k => r[k] = $('c_' + k).value.trim());
+  if (!r.nome) return toast('Preencha o nome');
+  if (!r.id) { r.id = novoId(DB.clientes, 'C'); DB.clientes.push(r); cliAtual = r.id; criarChecklist(r.id); } else Object.assign(DB.clientes.find(x => x.id === r.id), r);
+  fechar(); salvarDB(); toast('Cliente salvo'); };
+$('btnExcCli').onclick = async () => { const id = $('c_id').value;
+  if (DB.licitacoes.some(l => l.cliente === id) || DB.certidoes.some(d => d.cliente === id)) return toast('Este cliente tem licitações cadastradas');
+  if (!await confirmar('Excluir este cliente?')) return; DB.clientes = DB.clientes.filter(c => c.id !== id); cliAtual = (DB.clientes[0] || {}).id || ''; fechar(); salvarDB(); };
+
+// ---------- eventos ----------
+$('fLogin').onsubmit = async e => { e.preventDefault();
+  if (API_URL) { $('lErro').textContent = 'Verificando…'; senhaApi = $('lSenha').value.trim();
+    try { const j = await api('verificar'); if (!j.ok) { $('lErro').textContent = 'Senha incorreta.'; return; } try { localStorage.setItem('cb_senha', senhaApi); } catch {} $('lErro').textContent = ''; carregarApi(); }
+    catch (er) { $('lErro').textContent = 'Não foi possível conectar.'; } return; }
+};
+if (API_URL) { if (senhaApi) carregarApi(); else setTimeout(() => $('lSenha').focus(), 50); }
+else $('login').classList.add('oculto');
+function etapasImpl() {
+  const C = DB.clientes, D = DB.certidoes, L = DB.licitacoes;
+  const fichaOk = C.length && C.every(c => c.cnpj && c.razao && (c.email || c.tel));
+  const docsPend = D.filter(d => docSt(d).t === 'falta').length;
+  return [
+    {t:'Clientes', d:'Cadastre cada empresa uma única vez: razão social, CNPJ, representante legal, endereço e contato.', ok: !!fichaOk,
+      st: C.length ? (fichaOk ? `${pl(C.length, 'cliente', 'clientes')} com ficha completa` : 'Há fichas incompletas (CNPJ, razão social ou contato)') : 'Nenhum cliente cadastrado', b:'Abrir clientes', f: () => irPara('clientes')},
+    {t:'Documentos de habilitação', d:'Para cada cliente, informe a validade das certidões e marque os documentos que já estão com o escritório.', ok: D.length > 0 && !docsPend,
+      st: D.length ? (docsPend ? `${pl(docsPend, 'documento', 'documentos')} sem informação` : 'Checklist completo') : 'Nenhum documento', b:'Abrir documentos', f: () => irPara('certidoes')},
+    {t:'Licitações em andamento', d:'Cadastre as licitações que estão acontecendo. Dica: envie o edital em PDF ao Claude e ele preenche os dados e prazos.', ok: L.some(l => !l.resultado),
+      st: L.length ? `${L.filter(l => !l.resultado).length} em andamento` : 'Nenhuma licitação cadastrada', b:'+ Licitação', f: () => { irPara('licitacoes'); abrirLic(''); }},
+    {t:'Meta anual', d:'Defina quanto o escritório quer conquistar em contratos no ano. Ela alimenta o termômetro de resultados.', ok: DB.meta > 0 && DB.metaDefinida,
+      st: DB.metaDefinida ? 'Meta de ' + brl(DB.meta) : 'Meta ainda não definida', b:'Definir meta', f: () => $('btnMeta').click()}];
+}
+function renderImpl() {
+  const E = etapasImpl(), n = E.filter(e => e.ok).length, p = Math.round(n / E.length * 100);
+  $('implAnel').innerHTML = `<svg viewBox="0 0 36 36" width="92" height="92"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#E9EDF0" stroke-width="3.5"/>
+    <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--ou)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${p * 0.974} 100" transform="rotate(-90 18 18)"/>
+    <text x="18" y="20.5" text-anchor="middle" font-size="8" font-weight="700" fill="#22282F">${p}%</text></svg>`;
+  $('implEtapas').innerHTML = E.map((e,i) => `<div class="impl ${e.ok ? 'ok' : ''}"><div class="num">${e.ok ? IC('ok') : i + 1}</div>
+    <div class="txt"><b>${e.t}</b><span class="small">${e.d}</span><span class="impl-st">${e.st}</span></div>
+    <button class="${e.ok ? '' : 'pri'}" data-impl="${i}">${e.ok ? 'Revisar' : e.b}</button></div>`).join('');
+  $('implEtapas').querySelectorAll('[data-impl]').forEach(b => b.onclick = () => E[+b.dataset.impl].f());
+  $('implFim').innerHTML = n === E.length ? `<div class="impl-pronto"><h2>Sistema pronto</h2><span>Todas as etapas foram concluídas.</span><button class="pri" id="btnConcluirImpl">Concluir implantação</button></div>` : '';
+  if ($('btnConcluirImpl')) $('btnConcluirImpl').onclick = () => { DB.implOk = true; salvarDB(); irPara('clientes'); };
+}
+function irPara(t) { document.querySelectorAll('#abas button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+  if (t === 'implantacao') renderImpl();
+  telaAtual = t; if (t === 'clientes' || t === 'tarefas' || t === 'implantacao') $('boxCli').classList.add('oculto'); else $('boxCli').classList.remove('oculto'); menu(false);
+  const NOMES = {clientes:'Visão geral', resultados:'Resultados', licitacoes:'Licitações', medicoes:'Medições', certidoes:'Documentos', tarefas:'Tarefas', implantacao:'Implantação'}; if ($('topoTit')) $('topoTit').textContent = NOMES[t] || '';
+  ['clientes','licitacoes','medicoes','certidoes','resultados','implantacao','tarefas'].forEach(s => $('t-' + s).classList.toggle('oculto', s !== t)); window.scrollTo(0,0); }
+$('abas').onclick = e => { const b = e.target.closest('button'); if (b) irPara(b.dataset.t); };
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('modal')) return e.target.id === 'mDlg' ? fimDlg(false) : fechar();
+  if (e.target.matches('[data-tarok]')) return;
+  const t = e.target.closest('[data-fechar],[data-ir],[data-tar],[data-editcli],[data-comp],[data-cert],[data-cli],[data-filtro],[data-lic],[data-novamed],[data-med]'); if (!t) return;
+  const d = t.dataset;
+  if (d.fechar !== undefined) return fechar();
+  if (d.editcli) { e.stopPropagation(); return abrirCli(d.editcli); }
+  if (d.cli) { cliAtual = d.cli; render(); return irPara('licitacoes'); }
+  if (d.filtro) { filtroLic = d.filtro; return renderLic(); }
+  if (d.ir) return irPara(d.ir);
+  if (d.tar) return abrirTar(d.tar);
+  if (d.comp) return abrirComp(d.comp);
+  if (d.cert) return abrirCert(d.cert);
+  if (d.novamed) return abrirMed('', d.novamed);
+  if (d.med) return abrirMed(d.med);
+  if (d.lic) return abrirLic(d.lic);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('mDlg').classList.contains('on')) fimDlg(false); else { fechar(); menu(false); } }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); } });
+const menu = v => { document.body.classList.toggle('menu', v); $('btnMenu').setAttribute('aria-expanded', v); };
+$('btnMenu').onclick = () => menu(true); $('veu').onclick = () => menu(false); $('btnNovoCli').onclick = () => abrirCli('');
+const recolher = v => { document.body.classList.toggle('mini', v); $('btnRecolher').setAttribute('aria-pressed', v); };
+$('btnRecolher').onclick = () => { const v = !document.body.classList.contains('mini'); recolher(v); try { localStorage.setItem('cb_menu', v ? '1' : ''); } catch {} };
+try { recolher(localStorage.getItem('cb_menu') === '1'); } catch {}
+$('selCli').onchange = () => { cliAtual = $('selCli').value; render(); };
+$('btnNovaLic').onclick = () => abrirLic('');
+$('btnMeta').onclick = async () => { if (!await dialogo('Meta do ano', `<label>Quanto o escritório quer conquistar em contratos (R$)<input id="dMeta" inputmode="numeric" value="${DB.meta || ''}"></label>`, 'Salvar')) return; const n = +$('dMeta').value.replace(/,\d*$/, '').replace(/\D/g, ''); if (n > 0) { DB.meta = n; DB.metaDefinida = true; salvarDB(); } };
+function abrirTar(id) { const t = DB.tarefas.find(x => x.id === id) || {responsavel: 'Christiana'}; ['id','tarefa','responsavel','prazo','obs'].forEach(k => $('t_' + k).value = t[k] || ''); $('btnExcTar').style.display = id ? '' : 'none'; $('mTar').classList.add('on'); }
+$('btnNovaTar').onclick = () => abrirTar('');
+$('btnSalvarTar').onclick = () => { const r = {}; ['id','tarefa','responsavel','prazo','obs'].forEach(k => r[k] = $('t_' + k).value.trim()); if (!r.tarefa) return toast('Descreva a tarefa');
+  if (!r.id) { r.id = novoId(DB.tarefas, 'T'); r.status = 'Pendente'; DB.tarefas.push(r); } else Object.assign(DB.tarefas.find(x => x.id === r.id), r); fechar(); salvarDB(); toast('Tarefa salva'); };
+$('btnExcTar').onclick = async () => { if (!await confirmar('Excluir esta tarefa?')) return; DB.tarefas = DB.tarefas.filter(x => x.id !== $('t_id').value); fechar(); salvarDB(); };
+document.addEventListener('change', e => { const id = e.target.dataset && e.target.dataset.tarok; if (!id) return; const t = DB.tarefas.find(x => x.id === id); if (!t) return;
+  t.status = e.target.checked ? 'Concluída' : 'Pendente'; salvarDB(); toast(e.target.checked ? 'Tarefa concluída' : 'Tarefa reaberta'); });
+$('btnPdf').onclick = () => window.print();
+$('topoAt').textContent = 'Situação em ' + new Date().toLocaleDateString('pt-BR', {day:'2-digit', month:'long', year:'numeric'});
+$('btnReset').onclick = async () => { if (!await dialogo('Voltar aos dados de exemplo?', '<p class="small" style="margin:0">As alterações feitas neste exemplo serão perdidas.</p>', 'Restaurar')) return; DB = exemplo(); cliAtual = 'C1'; salvarDB(); };
+
+if (API_URL) { DB = {clientes:[], licitacoes:[], medicoes:[], certidoes:[], agenda:[], motivos:[...MOTIVOS_BASE], meta:0}; $('btnReset').classList.add('oculto'); render(); } else { carregar(); render(); }
+$('l_cliente').addEventListener('change', () => { $('l_empresa').innerHTML = painelEmpresa({cliente: $('l_cliente').value, fases: FASES.map((_,i) => ({data: ($('fdt' + i) || {}).value || ''}))}); });
+</script>
+</body>
+</html>
